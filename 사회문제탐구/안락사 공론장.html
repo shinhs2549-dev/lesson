@@ -99,6 +99,33 @@ table.x td.hi{background:var(--accent-soft);font-weight:800}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.6s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.b3{position:fixed;inset:0;background:var(--bg);z-index:36;display:none;flex-direction:column;padding:22px 32px;gap:16px}
+.b3.show{display:flex}
+.b3 .hd{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.b3 .hd h1{margin:0;font-size:38px;letter-spacing:-.03em;word-break:keep-all}
+.b3 .hd h1 small{display:block;font-size:18px;color:var(--ink-2);font-weight:700;letter-spacing:0}
+.b3 .body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0}
+.b3 .col{display:flex;flex-direction:column;gap:14px;min-height:0}
+.b3 .cs{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 26px;flex:1;overflow:auto}
+.b3 .cs h2{margin:0 0 14px;font-size:36px}
+.b3 .cs p{font-size:31px;line-height:1.65;margin:0 0 20px;word-break:keep-all}
+.b3 .cs .qt{font-size:35px;font-weight:800;background:#fbf6ea;border-left:6px solid var(--B);border-radius:8px;padding:14px 18px;line-height:1.55}
+.b3 .cs .nt{font-size:24px;color:var(--ink-2)}
+.b3 .st{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 18px}
+.b3 .st b.id{flex:none;width:50px;height:50px;border-radius:50%;color:#fff;font-size:28px;display:grid;place-items:center}
+.b3 .st .t{font-size:29px;font-weight:800;margin:0;word-break:keep-all}
+.b3 .st .d{font-size:21px;color:var(--ink-2);margin:2px 0 0;word-break:keep-all}
+.b3 .steps3{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 22px;overflow:auto;flex:1}
+.b3 .steps3 p{margin:0 0 10px;font-size:24px;line-height:1.45;word-break:keep-all}
+.b3 .steps3 p b{color:var(--accent)}
+.b3 .kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.b3 .kws span{font-size:19px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px}
+.b3 .ft{display:flex;align-items:center;gap:18px}
+.b3 .prog{flex:1;height:22px;background:#e6e3dc;border-radius:999px;overflow:hidden}
+.b3 .prog i{display:block;height:100%;background:var(--C);transition:width .6s}
+.b3 .cnt{font-size:26px;font-weight:900;white-space:nowrap}
+.b3 .tm{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;min-width:140px;text-align:center}
+.b3 .tm.end{color:var(--hot)}
 .ex{position:fixed;inset:0;background:var(--bg);z-index:35;display:none;flex-direction:column;padding:24px 36px}
 .ex.show{display:flex}
 .ex-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}
@@ -167,6 +194,7 @@ details.manual summary{cursor:pointer;color:var(--ink-2);font-weight:700}
 <div class="modal" id="modal"><div class="in-box" id="modalBox"></div></div>
 <div class="qrfull" id="qrfull"></div>
 <div class="ex" id="ex"></div>
+<div class="b3" id="b3"></div>
 <div class="vd" id="vd"></div>
 
 <script src="../_lib/lock.js"></script>
@@ -325,6 +353,7 @@ function drawNow(){
   if (!sess) return;
   var keepVals = {}; $$('[data-keep]').forEach(function(el){ keepVals[el.id] = el.value; });
   if (exKey) paintEx();
+  if (b3On) paintB3Count();
   var all = list(), ph = sess.phase, ids = EU.phases.map(function(x){ return x.id; });
   var h = '<div class="top"><div class="t">' + esc(sess.label) + '<span>코드 ' + esc(code) + '</span></div><div class="steps">' +
     EU.phases.map(function(p, i){
@@ -344,6 +373,7 @@ function drawNow(){
   document.getElementById('review').onclick = review;
   document.getElementById('csv').onclick = exportCsv;
   $$('[data-ex]').forEach(function(b){ b.onclick = function(){ openEx(b.getAttribute('data-ex')); }; });
+  var b3b = document.getElementById('b3Open'); if (b3b) b3b.onclick = openB3;
   var nx = document.getElementById('nextPh'); if (nx) nx.onclick = function(){ setPhase(nx.getAttribute('data-to')); };
   $$('[data-gshow]').forEach(function(b){ b.onclick = function(){ SHOW[b.getAttribute('data-gshow')] = true; drawNow(); }; });
   $$('[data-ghide]').forEach(function(b){ b.onclick = function(){ SHOW[b.getAttribute('data-ghide')] = false; drawNow(); }; });
@@ -406,6 +436,7 @@ function soloView(all){
     }).join('') +
     bar('2-3', '<보기> 고르기', pct(d2.filter(function(s){ return s.q2.c4 === EU.c4.answer; }).length, d2.length), 'c4:0', '', hQ2) +
     '</div></div>';
+  h += '<div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:16px"><div><h2 style="margin:0">활동 3. 나의 의견</h2><p class="muted" style="margin:4px 0 0;font-size:18px">사례·선택지·작성 순서·제출 현황을 TV에 크게 띄워요 (입장 분포는 안 보여요)</p></div><button class="btn hot" id="b3Open">📺 활동 3 화면 띄우기</button></div>';
   h += gate('stance', '활동 3 입장 (' + d3.length + '명 제출)', stackBar(stanceItems(d3)), '<p class="hint">🤖 AI 논리왕(1~3위)은 다음 단계 \'AI 순위 발표\'에서 뽑아요.</p>');
   h += tchPanel(all);
   var yet = all.filter(function(s){ return !s.op; });
@@ -815,6 +846,45 @@ function gavel(times){
     } catch(e){ done(); }
   });
 }
+
+/* ---------- 활동 3 TV 화면 ---------- */
+var b3On = false, b3End = 0, b3Timer = null;
+function openB3(){
+  var c = EU.case, box = document.getElementById('b3');
+  var colors = { A:'var(--A)', B:'var(--B)', C:'var(--C)' };
+  box.innerHTML = '<div class="hd"><h1><small>활동 3 · 나의 의견</small>우리 사회는 무엇을 허용해야 할까?</h1><div class="row">' +
+      '<button class="btn line sm" data-b3t="10">10분</button><button class="btn line sm" data-b3t="15">15분</button><button class="btn line sm" data-b3t="20">20분</button>' +
+      '<button class="btn line sm" id="b3Fs">⛶ 전체화면</button><button class="btn sm" id="b3Close">닫기</button></div></div>' +
+    '<div class="body"><div class="col"><div class="cs"><h2>📄 ' + esc(c.title) + '</h2><p>' + esc(c.body) + '</p><p class="qt">' + esc(c.quote) + '</p><p class="nt">※ ' + esc(c.note) + '</p></div></div>' +
+    '<div class="col">' + EU.stances.map(function(x){
+        return '<div class="st"><b class="id" style="background:' + colors[x.id] + '">' + x.id + '</b><div><p class="t">' + esc(x.label.replace(/^[A-Z]\.\s*/, '')) + '</p><p class="d">' + esc(x.desc) + '</p></div></div>';
+      }).join('') +
+      '<div class="steps3"><p><b>① 입장</b> A·B·C 중 하나 고르기</p><p><b>② 근거 2개</b> 사례에 적용해 2~3문장씩 + 키워드 고르기</p><p><b>③ 예상 반론 → 나의 재반박</b></p><p><b>④ 깊이 생각하기</b> "가족에게 짐이 되고 싶지 않다"는 말은 내 입장을 힘 있게 할까, 약하게 할까?</p><p><b>⑤ 해결 방안</b> 부작용을 막을 장치 한 가지</p>' +
+      '<div class="kws">' + EU.keywords.map(function(k){ return '<span>' + esc(k) + '</span>'; }).join('') + '</div></div></div></div>' +
+    '<div class="ft"><span class="cnt" id="b3Cnt"></span><div class="prog"><i id="b3Bar"></i></div><span class="tm" id="b3Tm"></span></div>';
+  document.getElementById('b3Close').onclick = closeB3;
+  document.getElementById('b3Fs').onclick = function(){
+    if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+  };
+  $$('[data-b3t]').forEach(function(b){ b.onclick = function(){ b3End = Date.now() + (+b.getAttribute('data-b3t')) * 60000; tickB3(); }; });
+  b3On = true; box.classList.add('show'); paintB3Count(); tickB3();
+  clearInterval(b3Timer); b3Timer = setInterval(tickB3, 1000);
+}
+function paintB3Count(){
+  var all = list(), n = all.filter(function(s){ return s.op; }).length, el = document.getElementById('b3Cnt'), bar = document.getElementById('b3Bar');
+  if (!el) return;
+  el.textContent = '제출 ' + n + ' / ' + all.length + '명';
+  bar.style.width = (all.length ? Math.round(n / all.length * 100) : 0) + '%';
+}
+function tickB3(){
+  var el = document.getElementById('b3Tm'); if (!el) return;
+  if (!b3End){ el.textContent = ''; el.className = 'tm'; return; }
+  var left = Math.max(0, Math.ceil((b3End - Date.now()) / 1000));
+  el.textContent = left ? Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : '시간 끝!';
+  el.className = 'tm' + (left <= 60 ? ' end' : '');
+}
+function closeB3(){ b3On = false; clearInterval(b3Timer); document.getElementById('b3').classList.remove('show'); if (document.fullscreenElement) document.exitFullscreen().catch(function(){}); }
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && b3On) closeB3(); });
 
 /* ---------- 해설 화면 (전자칠판에 크게) ---------- */
 var exKey = null, exOpen = false, exDist = false;

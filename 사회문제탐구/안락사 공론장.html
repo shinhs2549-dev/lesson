@@ -204,6 +204,7 @@ details.manual summary{cursor:pointer;color:var(--ink-2);font-weight:700}
 <script src="../_euth/content.js"></script>
 <script src="../_euth/fb.js"></script>
 <script src="../_euth/ai-config.js"></script>
+<script src="../_euth/demo.js"></script>
 <script src="../_news/qrcode.js"></script>
 <script>
 (function(){
@@ -252,12 +253,14 @@ function home(){
     GROUPS.map(function(g){ return '<option value="' + esc(g.id) + '">' + esc(g.label) + ' (' + g.names.length + '명)</option>'; }).join('') +
     '<option value="">직접 입력</option></select><input class="in" id="memo" placeholder="직접 입력할 때 수업 이름" style="display:none">' +
     '<button class="btn hot" id="newGo">수업 열기</button></div></div>' +
+    (window.EU_DEMO ? '<div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:16px"><div><h2 style="margin:0">🧪 연습용 수업</h2><p class="muted" style="margin:4px 0 0;font-size:17px">가짜 학생 ' + EU_DEMO.length + '명이 모든 활동을 이미 제출한 상태로 열려요. AI 순위·읽어주기·판결문을 미리 돌려 볼 수 있어요. 내 휴대폰으로 QR을 찍으면 학생 화면도 확인할 수 있어요.</p></div><button class="btn line" id="demoGo">연습용 수업 만들기</button></div>' : '') +
     '<div class="panel"><h2>최근 2주 수업 (이어서 하기)</h2><div id="recent"><p class="muted">불러오는 중…</p></div>' +
     '<div class="row" style="margin-top:10px"><input class="in" id="codeIn" placeholder="지난 수업 코드 4자리"><button class="btn line" id="codeGo">코드로 열기</button></div></div>';
   var grp = document.getElementById('grp'), memo = document.getElementById('memo');
   grp.onchange = function(){ memo.style.display = grp.value ? 'none' : ''; };
   if (!GROUPS.length) memo.style.display = '';
   document.getElementById('newGo').onclick = createSession;
+  var dg = document.getElementById('demoGo'); if (dg) dg.onclick = function(){ dg.disabled = true; dg.textContent = '만드는 중…'; createSession(true); };
   document.getElementById('codeGo').onclick = function(){
     var c = document.getElementById('codeIn').value.trim();
     if (/^\d{4}$/.test(c)) openSession(c);
@@ -273,10 +276,11 @@ function home(){
 }
 function phaseName(id){ for (var i=0;i<EU.phases.length;i++) if (EU.phases[i].id===id) return EU.phases[i].name; return id; }
 
-function createSession(){
-  var gid = document.getElementById('grp').value;
+function createSession(demo){
+  demo = demo === true;
+  var gid = demo ? '' : document.getElementById('grp').value;
   var g = GROUPS.filter(function(x){ return x.id === gid; })[0];
-  var label = g ? g.label : document.getElementById('memo').value.trim();
+  var label = demo ? '🧪 연습용 수업' : g ? g.label : document.getElementById('memo').value.trim();
   if (!label) return alert('수업 이름을 입력하세요.');
   var tries = 0;
   (function attempt(){
@@ -284,9 +288,34 @@ function createSession(){
     EF.session(c).get().then(function(d){
       if (d.exists && ++tries < 8) return attempt();
       return EF.session(c).set({ code:c, label:label, groupId:gid || '', day:U.today(), createdMs:Date.now(), createdAt:EF.ts(),
-        phase:'solo', shownRanks:0, shownRanks2:0, verdict:null }).then(function(){ openSession(c); });
+        phase:'solo', shownRanks:0, shownRanks2:0, verdict:null, demo:demo }).then(function(){ return demo ? fillDemo(c) : null; }).then(function(){ openSession(c); });
     }).catch(fail);
   })();
+}
+
+/* 연습용: 가짜 학생 기록 넣기 (정답 개수는 demo.js의 ox, q2 점수에 맞춤) */
+function fillDemo(c){
+  function pick(n, total, seed){ // total칸 중 n칸을 정답으로
+    var idx = []; for (var i = 0; i < total; i++) idx.push(i);
+    idx.sort(function(a, b){ return U.hash(seed + a) - U.hash(seed + b); });
+    var ok = {}; idx.slice(0, n).forEach(function(i){ ok[i] = true; }); return ok;
+  }
+  var names = EU.names.map(function(x){ return x.id; });
+  return Promise.all(EU_DEMO.map(function(d){
+    var o1 = pick(d.ox, EU.ox.length, d.sid + 'o'), o2 = pick(d.q2, U.Q2_TOTAL, d.sid + 'q');
+    var ans = EU.ox.map(function(it, i){ return o1[i] ? it.a : !it.a; });
+    var c1 = EU.c1.map(function(it, i){ return o2[i] ? { name:it.name, legal:it.legal } : { name:names.filter(function(n){ return n !== it.name; })[i % 2], legal:it.legal }; });
+    var c2 = EU.c2.map(function(it, i){ return o2[3 + i] ? it.a : !it.a; });
+    var q2 = { c1:c1, c2:c2, c4:o2[8] ? EU.c4.answer : (EU.c4.answer + 1) % EU.c4.choices.length };
+    q2.score = U.scoreQ2(q2);
+    var t = Date.now();
+    return EF.students(c).doc(d.sid).set({ sid:d.sid, name:d.name, demo:true, joinedAt:EF.ts(),
+      intro:{ stance:d.intro[0], why:d.intro[1] }, introAt:EF.ts(),
+      ox:{ ans:ans, score:d.ox }, oxAt:EF.ts(), q2:q2, q2At:EF.ts(),
+      op:JSON.parse(JSON.stringify(d.op)), opAt:EF.ts(), hiddenByTeacher:false,
+      tch:JSON.parse(JSON.stringify(d.tch)), tchAt:EF.ts(),
+      wrap:{ change:d.wrap[0], line:d.wrap[1] }, wrapAt:EF.ts() });
+  }));
 }
 
 /* ---------- 수업 화면 ---------- */

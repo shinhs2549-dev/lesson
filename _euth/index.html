@@ -241,12 +241,14 @@ function enter(){
   }, fail);
   EF.session(code).onSnapshot(function(d){
     var old = sess; sess = d.data() || sess;
-    var key = [sess.phase, sess.shownRanks || 0, sess.ai ? sess.ai.at : 0, sess.verdict ? sess.verdict.at : 0].join('|');
+    var key = [sess.phase, sess.shownRanks || 0, sess.ai ? sess.ai.at : 0, sess.shownRanks2 || 0, sess.ai2 ? sess.ai2.at : 0, sess.tchLock ? 1 : 0, sess.verdict ? sess.verdict.at : 0].join('|');
     if (key !== lastKey){
       var changed = old && old.phase !== sess.phase;
       lastKey = key;
       if (changed && sess.phase === 'judge'){ if (tab === 'op') tab = myDoc.op ? 'tch' : 'op'; toast('AI 논리왕 심사 시작! 활동 3은 더 고칠 수 없어요'); }
       if (old && (old.shownRanks || 0) < (sess.shownRanks || 0)) toast('논리왕 ' + [3, 2, 1][(sess.shownRanks || 1) - 1] + '위 발표! 칠판을 보세요');
+      if (old && (old.shownRanks2 || 0) < (sess.shownRanks2 || 0)) toast('반박왕 ' + [3, 2, 1][(sess.shownRanks2 || 1) - 1] + '위 발표! 칠판을 보세요');
+      if (old && !old.tchLock && sess.tchLock && tab === 'tch') toast('AI 반박왕 심사 시작! 활동 4는 더 고칠 수 없어요');
       if (changed && sess.phase === 'wrap'){ tab = 'wrap'; toast('정리 시간이에요'); }
       if (!first) render();
     }
@@ -469,17 +471,17 @@ function renderOp(pane){
   bindNext(pane);
 }
 var MEDAL = { 1:'🥇', 2:'🥈', 3:'🥉' };
-function aiBlock(){
-  var A = myDoc.ai;
+function aiBlock(k){
+  var A = k === 'tch' ? myDoc.ai2 : myDoc.ai, crit = k === 'tch' ? EU.criteria2 : EU.criteria;
   if (!A) return '<p class="small">AI 심사 결과가 아직 없어요. 선생님이 결과를 적용하면 여기에 나와요.</p>';
-  return '<div class="box">' + (A.rank ? '<p style="margin:0 0 6px;font-weight:800;color:var(--hot)">' + MEDAL[A.rank] + ' 논리왕 ' + A.rank + '위!</p>' : '') +
-    '<p style="margin:0 0 8px">AI 논리 점수 <b style="font-size:22px">' + A.total + '</b> / 20</p>' +
-    EU.criteria.map(function(c, i){ return '<p class="small" style="margin:0">' + esc(c.short) + ' ' + '●●●●●'.slice(0, A.scores[i]) + '<span style="color:#d6d1c6">' + '●●●●●'.slice(A.scores[i]) + '</span></p>'; }).join('') +
+  return '<div class="box">' + (A.rank ? '<p style="margin:0 0 6px;font-weight:800;color:var(--hot)">' + MEDAL[A.rank] + ' ' + (k === 'tch' ? '반박왕' : '논리왕') + ' ' + A.rank + '위!</p>' : '') +
+    '<p style="margin:0 0 8px">AI ' + (k === 'tch' ? '반박' : '논리') + ' 점수 <b style="font-size:22px">' + A.total + '</b> / 20</p>' +
+    crit.map(function(c, i){ return '<p class="small" style="margin:0">' + esc(c.short) + ' ' + '●●●●●'.slice(0, A.scores[i]) + '<span style="color:#d6d1c6">' + '●●●●●'.slice(A.scores[i]) + '</span></p>'; }).join('') +
     (A.comment ? '<div class="cmt" style="margin-top:8px">💬 ' + esc(A.comment) + '</div>' : '') + '</div>';
 }
 function myOpBlock(){
   if (!myDoc.op) return '<div class="notice">활동 3 의견을 제출하지 않았어요.</div>';
-  return '<h3>내 의견</h3>' + opHtml(myDoc.op, true) + '<h3>🤖 AI 심사</h3>' + aiBlock();
+  return '<h3>내 의견</h3>' + opHtml(myDoc.op, true) + '<h3>🤖 AI 심사</h3>' + aiBlock('op');
 }
 function blankOp(){ return { stance:'', r1:'', k1:[], r2:'', k2:[], counter:'', rebut:'', deep:'', plan:'' }; }
 function renderOpForm(pane, h){
@@ -551,7 +553,15 @@ function renderTch(pane){
     draft.tch = myDoc.tch ? JSON.parse(JSON.stringify(myDoc.tch)) : (saved || { weak:[], rebut:'', admit:'', alt:'' });
   }
   var o = draft.tch, Q = EU.tchQ;
-  var h = '<h2>활동 4. 선생님 주장 반박하기</h2><p class="lead">선생님의 주장을 꼼꼼히 읽고 마음껏 반박해 보세요. 점수와는 상관없어요. 날카로운 반박은 칠판에 소개됩니다.</p>' + claimHtml();
+  var h = '<h2>활동 4. 선생님 주장 반박하기</h2><p class="lead">선생님의 주장을 꼼꼼히 읽고 마음껏 반박해 보세요. 점수와는 상관없어요. AI가 뽑은 반박왕 1~3위는 칠판에 소개됩니다.</p>' + claimHtml();
+  if (sess.tchLock || sess.ai2){
+    var T = myDoc.tch;
+    h += '<div class="notice">AI 반박왕 심사가 시작돼서 더 고칠 수 없어요.</div>';
+    if (T) h += '<h3>내 반박</h3><div class="op"><div class="row"><b>약한 고리</b>' + esc(T.weak.map(function(id){ return (EU.weak.filter(function(w){ return w.id === id; })[0] || {}).label; }).join(', ')) + '</div>' +
+      '<div class="row"><b>반박</b>' + esc(T.rebut) + '</div><div class="row"><b>인정할 점</b>' + esc(T.admit) + '</div><div class="row" style="margin:0"><b>다른 해결책</b>' + esc(T.alt) + '</div></div><h3>🗡️ AI 심사</h3>' + aiBlock('tch');
+    else h += '<p class="small">활동 4 반박을 제출하지 않았어요.</p>';
+    pane.innerHTML = h; return;
+  }
   h += '<div class="field"><p>① 이 주장의 약한 고리는? <small>(여러 개 고르기)</small></p><div class="kw">' + EU.weak.map(function(w){
     return '<button class="' + (o.weak.indexOf(w.id)>=0?'on':'') + '" data-wk="' + w.id + '">' + esc(w.label) + '</button>';
   }).join('') + '</div></div>';
@@ -589,12 +599,13 @@ function renderWrap(pane){
     pane.innerHTML = h + '<div class="lock"><p class="big">🔒</p>선생님이 정리를 시작하면 열려요.</div>';
     return;
   }
-  var shown = sess.shownRanks || 0, top = (sess.ai || {}).top || [];
-  if (shown){
-    h += '<div class="box"><h4>🤖 AI가 뽑은 논리왕</h4>' + top.filter(function(t){ return [3, 2, 1].indexOf(t.rank) < shown; }).map(function(t){
-      return '<p style="margin:2px 0">' + MEDAL[t.rank] + ' ' + t.rank + '위 · ' + esc(U.stance(t.stance || '').short || '') + (t.sid === me.sid ? ' <b style="color:var(--hot)">나!</b>' : '') + '</p>';
-    }).join('') + '<p class="small" style="margin:6px 0 0">이름과 의견은 칠판에서 확인하세요.</p></div>';
-  }
+  [['op', 'shownRanks', 'ai', '🤖 AI가 뽑은 논리왕'], ['tch', 'shownRanks2', 'ai2', '🗡️ AI가 뽑은 반박왕']].forEach(function(x){
+    var shown = sess[x[1]] || 0, top = (sess[x[2]] || {}).top || [];
+    if (!shown) return;
+    h += '<div class="box"><h4>' + x[3] + '</h4>' + top.filter(function(t){ return [3, 2, 1].indexOf(t.rank) < shown; }).map(function(t){
+      return '<p style="margin:2px 0">' + MEDAL[t.rank] + ' ' + t.rank + '위' + (x[0] === 'op' ? ' · ' + esc(U.stance(t.stance || '').short || '') : '') + (t.sid === me.sid ? ' <b style="color:var(--hot)">나!</b>' : '') + '</p>';
+    }).join('') + '<p class="small" style="margin:6px 0 0">이름과 글은 칠판에서 확인하세요.</p></div>';
+  });
   var V = sess.verdict;
   if (V){
     h += '<div class="box" style="font-family:\'Nanum Myeongjo\',Batang,serif"><h4 style="text-align:center;letter-spacing:.4em;font-size:18px">판결</h4>' +
@@ -605,7 +616,8 @@ function renderWrap(pane){
       (V.concurring ? '<p style="margin:0 0 6px"><b>별개의견</b> ' + esc(V.concurring) + '</p>' : '') +
       (V.teacher ? '<p style="margin:0"><b>선생님 주장에 대한 판단</b> ' + esc(V.teacher) + '</p>' : '') + '</div>';
   }
-  if (myDoc.op) h += '<h3 style="margin-top:0">내 의견에 대한 AI 심사</h3>' + aiBlock();
+  if (myDoc.op) h += '<h3 style="margin-top:0">내 의견에 대한 AI 심사</h3>' + aiBlock('op');
+  if (myDoc.tch) h += '<h3>내 반박에 대한 AI 심사</h3>' + aiBlock('tch');
   var I = EU.intro, first = I.options.filter(function(x){ return x.id === (myDoc.intro||{}).stance; })[0] || {};
   h += '<div class="box"><p style="margin:0 0 4px">처음 생각: <b>' + esc(first.label || '-') + '</b> <span class="small">' + esc((myDoc.intro||{}).why || '') + '</span></p>' +
     '<p style="margin:0">활동 3 입장: <b>' + esc(myDoc.op ? U.stance(myDoc.op.stance).label : '제출 안 함') + '</b></p></div>';

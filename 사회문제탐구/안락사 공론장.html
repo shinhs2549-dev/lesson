@@ -138,6 +138,8 @@ table.x td.hi{background:var(--accent-soft);font-weight:800}
 .star.on{color:#f2a51a}
 .vd{position:fixed;inset:0;background:#e9e6df;z-index:38;display:none;overflow:auto;padding:30px 20px}
 .vd.show{display:block}
+.vd [data-sp]{transition:background .3s,box-shadow .3s;border-radius:8px}
+.vd [data-sp].reading{background:#fff3c4;box-shadow:0 0 0 10px #fff3c4}
 .vd .tools{position:fixed;top:18px;right:24px;display:flex;gap:10px;z-index:2}
 .paper{max-width:1100px;margin:0 auto;background:#fffdf8;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:56px 72px;font-family:"Nanum Myeongjo","Batang","AppleMyungjo","Noto Serif KR",serif;color:#1b1b1b;line-height:1.75}
 .paper h1{text-align:center;font-size:52px;letter-spacing:.6em;margin:0 0 26px;font-family:inherit;padding-left:.6em}
@@ -704,29 +706,115 @@ function verdictPanel(){
 function verdictHtml(v){
   var d = new Date(v.at), date = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
   function st(id){ return U.stance(id).label; }
-  var h = '<div class="paper"><h1>판결</h1><div class="meta"><p><b>사　　건</b>말기 환자 김○○ 씨의 마지막 선택에 관한 사건</p><p><b>재 판 부</b>' + esc(sess.label) + ' (학생 ' + v.n + '명)</p>' +
+  var h = '<div class="paper"><h1>판결</h1><div class="meta" data-sp="0"><p><b>사　　건</b>말기 환자 김○○ 씨의 마지막 선택에 관한 사건</p><p><b>재 판 부</b>' + esc(sess.label) + ' (학생 ' + v.n + '명)</p>' +
     '<p><b>의견 분포</b>' + EU.stances.map(function(s){ return s.id + '안 ' + (v.counts[s.id] || 0) + '명'; }).join(' · ') + '</p></div>';
-  h += '<h2>주문</h2><p class="order">' + esc(v.order) + '</p>';
-  h += '<h2>이유</h2><h3>1. 다수의견 <span class="count">' + esc(st(v.majority.stance)) + ' · ' + (v.counts[v.majority.stance] || 0) + '명</span></h3><p>' + esc(v.majority.summary) + '</p>' +
+  h += '<div data-sp="1"><h2>주문</h2><p class="order">' + esc(v.order) + '</p></div>';
+  h += '<h2>이유</h2><div data-sp="2"><h3>1. 다수의견 <span class="count">' + esc(st(v.majority.stance)) + ' · ' + (v.counts[v.majority.stance] || 0) + '명</span></h3><p>' + esc(v.majority.summary) + '</p>' +
     (v.majority.points.length ? '<ul>' + v.majority.points.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
-    (v.majority.quote ? '<blockquote>“' + esc(v.majority.quote) + '”</blockquote>' : '');
-  var k = 2;
+    (v.majority.quote ? '<blockquote>“' + esc(v.majority.quote) + '”</blockquote>' : '') + '</div>';
+  var k = 2, sp = 3;
   v.dissents.forEach(function(x){
-    h += '<h3>' + (k++) + '. 반대의견 <span class="count">' + esc(st(x.stance)) + ' · ' + (v.counts[x.stance] || 0) + '명</span></h3><p>' + esc(x.summary) + '</p>' + (x.quote ? '<blockquote>“' + esc(x.quote) + '”</blockquote>' : '');
+    h += '<div data-sp="' + (sp++) + '"><h3>' + (k++) + '. 반대의견 <span class="count">' + esc(st(x.stance)) + ' · ' + (v.counts[x.stance] || 0) + '명</span></h3><p>' + esc(x.summary) + '</p>' + (x.quote ? '<blockquote>“' + esc(x.quote) + '”</blockquote>' : '') + '</div>';
   });
-  if (v.concurring) h += '<h3>' + (k++) + '. 별개의견</h3><p>' + esc(v.concurring) + '</p>';
-  if (v.teacher) h += '<h3>' + (k++) + '. 선생님의 주장에 대한 판단</h3><p>' + esc(v.teacher) + '</p>';
-  if (v.closing) h += '<p style="margin-top:22px">' + esc(v.closing) + '</p>';
-  return h + '<p class="sign">' + date + '<br>' + esc(sess.label) + ' 재판부 일동<br><span style="font-size:16px;color:#6b6252">(AI가 학생 의견을 정리함)</span></p></div>';
+  if (v.concurring) h += '<div data-sp="' + (sp++) + '"><h3>' + (k++) + '. 별개의견</h3><p>' + esc(v.concurring) + '</p></div>';
+  if (v.teacher) h += '<div data-sp="' + (sp++) + '"><h3>' + (k++) + '. 선생님의 주장에 대한 판단</h3><p>' + esc(v.teacher) + '</p></div>';
+  if (v.closing) h += '<p style="margin-top:22px" data-sp="' + (sp++) + '">' + esc(v.closing) + '</p>';
+  return h + '<p class="sign" data-sp="' + sp + '">' + date + '<br>' + esc(sess.label) + ' 재판부 일동<br><span style="font-size:16px;color:#6b6252">(AI가 학생 의견을 정리함)</span></p></div>';
 }
 function openVerdict(){
   var box = document.getElementById('vd');
   if (!sess.verdict) return;
-  box.innerHTML = '<div class="tools"><button class="btn sm" id="vdClose">닫기</button></div>' + verdictHtml(sess.verdict);
-  document.getElementById('vdClose').onclick = function(){ box.classList.remove('show'); };
+  vdReading = '';
+  box.innerHTML = '<div class="tools" id="vdTools"></div>' + verdictHtml(sess.verdict);
+  vdTools();
   box.classList.add('show'); box.scrollTop = 0;
 }
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('vd').classList.remove('show'); });
+function closeVerdict(){ stopVerdict(); document.getElementById('vd').classList.remove('show'); }
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeVerdict(); });
+
+/* 판결문 낭독: 판사봉 소리 → 구간별로 읽으며 해당 부분을 노랗게 강조 */
+var vdReading = '', vdRun = 0, vdUtt = [];
+function vdTools(){
+  var t = document.getElementById('vdTools'); if (!t) return;
+  t.innerHTML = (ttsOk() ? (vdReading
+      ? '<button class="btn hot sm" id="vdStop">⏹ 낭독 멈추기</button>'
+      : '<button class="btn line sm" id="vdSayOrder">🔊 주문만 낭독</button><button class="btn line sm" id="vdSayAll">🔊 판결문 전체 낭독</button>') : '') +
+    '<button class="btn sm" id="vdClose">닫기</button>';
+  document.getElementById('vdClose').onclick = closeVerdict;
+  var a = document.getElementById('vdSayOrder'), b = document.getElementById('vdSayAll'), c = document.getElementById('vdStop');
+  if (a) a.onclick = function(){ readVerdict('order'); };
+  if (b) b.onclick = function(){ readVerdict('all'); };
+  if (c) c.onclick = stopVerdict;
+}
+function verdictSpeech(v, mode){
+  function st(id){ return id + '안, ' + U.stance(id).label.replace(/^[A-Z]\.\s*/, '').replace(/\.\s*$/, ''); }
+  function end(x){ x = String(x || '').trim(); return x && !/[.!?]$/.test(x) ? x + '.' : x; }
+  var NTH = ['첫째', '둘째', '셋째', '넷째'];
+  var cnt = EU.stances.map(function(s){ return s.id + '안 ' + (v.counts[s.id] || 0) + '명'; }).join(', ');
+  var L = [{ sp:0, text:'지금부터 ' + sess.label + ' 재판부의 판결을 선고하겠습니다. 사건은, 말기 환자 김 모 씨의 마지막 선택에 관한 사건입니다. 재판부 학생은 ' + v.n + '명이고, 의견은 ' + cnt + '으로 나뉘었습니다.' },
+    { sp:1, text:'주문. ' + end(v.order) }];
+  if (mode === 'order') return L;
+  var sp = 2;
+  L.push({ sp:sp++, text:'이유. 먼저 다수의견입니다. ' + st(v.majority.stance) + ', ' + (v.counts[v.majority.stance] || 0) + '명. ' + end(v.majority.summary) + ' ' +
+    v.majority.points.map(function(x, i){ return (NTH[i] || '') + ', ' + end(x); }).join(' ') + (v.majority.quote ? ' 한 학생은 이렇게 썼습니다. ' + end(v.majority.quote) : '') });
+  v.dissents.forEach(function(x){
+    L.push({ sp:sp++, text:'다음은 반대의견입니다. ' + st(x.stance) + ', ' + (v.counts[x.stance] || 0) + '명. ' + end(x.summary) + (x.quote ? ' 한 학생은 이렇게 썼습니다. ' + end(x.quote) : '') });
+  });
+  if (v.concurring) L.push({ sp:sp++, text:'별개의견입니다. ' + end(v.concurring) });
+  if (v.teacher) L.push({ sp:sp++, text:'끝으로, 선생님의 주장에 대한 판단입니다. ' + end(v.teacher) });
+  if (v.closing) L.push({ sp:sp++, text:end(v.closing) });
+  L.push({ sp:sp, text:'이상으로 판결 선고를 마칩니다.' });
+  return L;
+}
+function markSp(n){
+  $$('#vd [data-sp]').forEach(function(el){ el.classList.toggle('reading', String(n) === el.getAttribute('data-sp')); });
+  var el = n == null ? null : document.querySelector('#vd [data-sp="' + n + '"]');
+  if (el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+function readVerdict(mode){
+  if (!ttsOk() || !sess.verdict) return;
+  var run = ++vdRun; speechSynthesis.cancel();
+  vdReading = mode; vdTools();
+  var items = verdictSpeech(sess.verdict, mode), v = koVoice(), chunks = [];
+  items.forEach(function(it){
+    (String(it.text).match(/[^.!?]+[.!?]*/g) || []).forEach(function(c, i){ c = c.trim(); if (c) chunks.push({ t:c, sp:i === 0 ? it.sp : null }); });
+  });
+  gavel(3).then(function(){
+    if (run !== vdRun) return;
+    vdUtt = chunks.map(function(c, i){
+      var u = new SpeechSynthesisUtterance(c.t); u.lang = 'ko-KR'; if (v) u.voice = v; u.rate = 0.92; u.pitch = 0.95;
+      if (c.sp != null) u.onstart = function(){ if (run === vdRun) markSp(c.sp); };
+      if (i === chunks.length - 1) u.onend = function(){ if (run === vdRun){ vdReading = ''; vdTools(); setTimeout(function(){ if (run === vdRun) markSp(null); }, 1500); } };
+      return u;
+    });
+    vdUtt.forEach(function(u){ speechSynthesis.speak(u); });
+  });
+}
+function stopVerdict(){
+  vdRun++; vdReading = ''; vdUtt = [];
+  if (ttsOk()) speechSynthesis.cancel();
+  markSp(null); vdTools();
+}
+function gavel(times){
+  return new Promise(function(done){
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var ctx = audioCtx, t0 = ctx.currentTime + 0.05;
+      for (var i = 0; i < times; i++){
+        var at = t0 + i * 0.42, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(190, at); o.frequency.exponentialRampToValueAtTime(70, at + 0.15);
+        g.gain.setValueAtTime(0.9, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.22);
+        o.connect(g); g.connect(ctx.destination); o.start(at); o.stop(at + 0.25);
+        var len = Math.floor(ctx.sampleRate * 0.04), b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+        for (var j = 0; j < len; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / len, 4);
+        var n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), ng = ctx.createGain();
+        f.type = 'bandpass'; f.frequency.value = 1200; ng.gain.value = 0.8; n.buffer = b;
+        n.connect(f); f.connect(ng); ng.connect(ctx.destination); n.start(at);
+      }
+      setTimeout(done, times * 420 + 500);
+    } catch(e){ done(); }
+  });
+}
 
 /* ---------- 해설 화면 (전자칠판에 크게) ---------- */
 var exKey = null, exOpen = false, exDist = false;

@@ -120,6 +120,47 @@
   table.mini{width:100%;border-collapse:collapse;border-top:2px solid #333;border-bottom:2px solid #333;margin:.4rem 0 .8rem;font-size:1.05rem}
   table.mini th{background:var(--green);width:30%}
   .sheet .foot{font-size:.9rem;color:#555}
+  /* 활동 */
+  .act{margin:1.8rem 0 .5rem;border:2.5px solid var(--navy);border-radius:1rem;padding:1.1rem 1.4rem 1.2rem;background:#fbfaf6}
+  .act-head{display:flex;align-items:center;gap:.6rem}
+  .act-head h3{margin:0}
+  .act-tag{background:var(--yellow);color:var(--navy);font-weight:900;border-radius:.4rem;padding:.1rem .6rem;font-size:.9rem}
+  .act-guide{margin:.5rem 0 1rem;font-size:.95rem;color:#444}
+  .act-bar{display:flex;align-items:center;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:700;border:none;border-radius:.6rem;padding:.55rem 1.1rem;cursor:pointer;background:#e9e6dc;color:#333}
+  .btn.main{background:var(--navy);color:#fff}
+  .btn[disabled]{opacity:.4;cursor:default}
+  .score{margin-left:auto;font-weight:800;font-size:1.1rem}
+  .score .n{color:#2e8b3e}
+  .cases{margin:0;padding-left:1.6rem}
+  .case{margin:.2rem 0 .9rem;padding-left:.2rem}
+  .case p{margin:0 0 .35rem}
+  .pick{display:flex;gap:.4rem;flex-wrap:wrap}
+  .pk{font:inherit;font-weight:700;border:2px solid #d5d0c0;background:#fff;border-radius:.5rem;padding:.25rem .9rem;cursor:pointer}
+  .pk.on{border-color:#2d6cc0;background:#e8f0fb;color:#2d6cc0}
+  .pk.right{border-color:#2e8b3e;background:#e3f4e1;color:#2e8b3e}
+  .pk.wrong{border-color:#d23a2f;background:#fde4e1;color:#d23a2f;text-decoration:line-through}
+  .pk[disabled]{cursor:default}
+  .why{margin-top:.4rem;font-size:.9rem;border-left:4px solid;padding:.35rem .7rem;border-radius:.3rem;line-height:1.6}
+  .why.ok{border-color:#2e8b3e;background:#f1f9f0}.why.ok b{color:#2e8b3e}
+  .why.bad{border-color:#d23a2f;background:#fdf1f0}.why.bad b{color:#d23a2f}
+  .mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9rem}
+  .mcard{background:#fff;border:2px solid #d5d0c0;border-radius:.8rem;padding:.8rem 1rem}
+  .mtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+  .mtop b{font-size:1.1rem}
+  .mtop .fx{margin-left:0}
+  .mcard label{display:block;margin:.45rem 0}
+  .mcard label>span{display:block;font-size:.82rem;font-weight:700;color:#555;margin-bottom:.15rem}
+  .mcard input[type=text],.mcard textarea{width:100%;font:inherit;font-size:.95rem;border:1.5px solid #ccc;border-radius:.4rem;padding:.35rem .5rem;resize:vertical}
+  .mcard input:focus,.mcard textarea:focus{outline:none;border-color:#2d6cc0}
+  .formula{background:#f6f4ec;border-radius:.5rem;padding:.45rem .7rem;font-weight:800;text-align:center;margin:.5rem 0;line-height:1.6}
+  .formula .fa{color:#1e3550}.formula .fb{color:#c3362b}.formula .fc{color:#2e8b3e}
+  .chk{border-top:1px dashed #ccc;margin-top:.6rem;padding-top:.4rem}
+  .chk>span{font-size:.8rem;font-weight:700;color:#2f5a12}
+  .mcard label.cb{display:flex;gap:.4rem;align-items:flex-start;font-size:.88rem;margin:.25rem 0;line-height:1.4}
+  .cb input{margin-top:.2rem;flex:none}
+  .saved{margin-left:auto;font-size:.9rem;color:#2e8b3e;font-weight:700}
+  @media (max-width:640px){ .act{padding:1rem .8rem} .mine{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -190,6 +231,32 @@
     </ul></td></tr>
     <tr><th>사례</th><td>아프리카계 흑인들의 고유 음악과 서양 음악이 결합되어 만들어진 재즈</td></tr>
   </table>
+
+
+  <!-- ===== 활동: 동화·병존·융합 사례 ===== -->
+  <section class="act" id="act1">
+    <div class="act-head"><span class="act-tag">활동 1</span><h3>이 사례는 동화일까, 병존일까, 융합일까?</h3></div>
+    <p class="act-guide">사례마다 알맞은 양상을 고른 뒤 <b>채점하기</b>를 누르세요. 공식 <b>A+B=B · A+B=A, B · A+B=C</b>를 떠올려 보세요.</p>
+    <ol class="cases" id="cases"></ol>
+    <div class="act-bar">
+      <button class="btn main" id="g1">채점하기</button>
+      <button class="btn" id="r1">다시 하기</button>
+      <span class="score" id="s1"></span>
+    </div>
+  </section>
+
+  <section class="act" id="act2">
+    <div class="act-head"><span class="act-tag">활동 2</span><h3>내가 찾은 문화 변동 사례</h3></div>
+    <p class="act-guide">음식, 언어, 종교, 옷, 음악, 축제, 건축, 스포츠 등에서 <b>동화·병존·융합 사례를 하나씩</b> 직접 찾아 채워 보세요. 위 활동 1과 교과서에 나온 사례는 빼고 찾아야 해요.</p>
+
+    <div class="mine" id="mine"></div>
+
+    <div class="act-bar">
+      <button class="btn main" id="copyBtn">내 답 복사하기</button>
+      <button class="btn" id="r2">모두 지우기</button>
+      <span class="saved" id="saved"></span>
+    </div>
+  </section>
 
   <!-- ===================== 2 ===================== -->
   <h2><span class="sq">2</span>전통문화의 의의와 창조적 계승</h2>
@@ -263,6 +330,133 @@ document.querySelectorAll('.term').forEach(b=>b.addEventListener('click',()=>{
   const g=GLOSSARY[b.dataset.t]; if(!g) return;
   openSheet('<span class="tag">용어 풀이</span><h4>'+g.t+'</h4>'+(g.html?g.html():'')+(g.d?'<p>'+g.d+'</p>':''), b);
 }));
+
+/* ---------- 활동 1: 사례 분류 ---------- */
+const TYPES = ['동화','병존','융합'];
+const CASES = [
+  {t:'불고기 양념을 넣은 햄버거가 만들어져 인기를 얻었다.', a:'융합',
+   w:'우리 음식(불고기)과 외래 음식(햄버거)이 결합해 두 요소의 성격을 지니면서도 새로운 음식이 만들어졌어요. → A+B=C'},
+  {t:'필리핀에서는 영어와 필리핀어(타갈로그어 기반)를 함께 공용어로 사용한다.', a:'병존',
+   w:'식민 지배국의 언어(영어)와 자국 언어가 각각 그대로 유지되며 함께 쓰여요. → A+B=A, B'},
+  {t:'에스파냐의 정복 이후 라틴 아메리카의 많은 원주민이 고유 신앙을 잃고 가톨릭교를 믿게 되었다.', a:'동화',
+   w:'원주민의 고유 신앙(A)이 사라지고 외래 종교(B)만 남았어요. → A+B=B'},
+  {t:'멕시코의 과달루페 성모는 가톨릭의 성모 마리아가 원주민처럼 갈색 피부로 표현된 모습이다.', a:'융합',
+   w:'가톨릭(외래)과 원주민 문화(기존)가 결합해 멕시코만의 새로운 신앙 문화가 생겼어요. → A+B=C'},
+  {t:'서양식 예식장에서 결혼식을 올린 뒤, 같은 날 폐백실에서 전통 폐백을 드린다.', a:'병존',
+   w:'서양식 결혼식과 전통 폐백이 섞이지 않고 각각의 모습 그대로 함께 이루어져요. → A+B=A, B'},
+  {t:'중국의 작장면이 우리나라에 들어와 단맛을 더한 짜장면이 되었다.', a:'융합',
+   w:'중국 음식이 우리 입맛에 맞게 재해석·재구성되어 새로운 음식이 되었어요. → A+B=C'},
+  {t:'싱가포르의 한 거리에는 불교 사원, 힌두교 사원, 이슬람교 모스크, 교회가 나란히 있다.', a:'병존',
+   w:'여러 종교가 각각의 정체성을 유지하며 한 사회 안에 함께 존재해요. → A+B=A, B'},
+  {t:'오스트레일리아 원주민(애버리지니) 중 많은 사람이 고유 언어를 잃고 영어만 사용하게 되었다.', a:'동화',
+   w:'원주민 고유 언어(A)가 사라지고 외래 언어(B)만 남았어요. → A+B=B'},
+  {t:'우리나라 절 안에는 토착 신앙의 산신을 모신 산신각이 함께 지어진 경우가 많다.', a:'융합',
+   w:'외래 종교인 불교가 토착 신앙을 받아들여 우리나라만의 독특한 불교 문화가 만들어졌어요. → A+B=C'},
+  {t:'북아메리카 원주민 아이들이 기숙 학교에서 고유 언어와 풍습 대신 영어와 서양식 생활만 배우며 자기 문화를 잃었다.', a:'동화',
+   w:'원주민 문화(A)가 외래문화(B)에 흡수되어 정체성을 상실했어요. → A+B=B'}
+];
+const s1 = {ans:{}, graded:false};
+
+function renderCases(){
+  document.getElementById('cases').innerHTML = CASES.map((c,i)=>{
+    const mine=s1.ans[i];
+    let res='';
+    if(s1.graded){
+      const ok=mine===c.a;
+      res='<div class="why '+(ok?'ok':'bad')+'"><b>'+(ok?'○ 정답':'✕ 정답은 '+c.a)+'</b> · '+c.w+'</div>';
+    }
+    return '<li class="case"><p>'+c.t+'</p><div class="pick">'
+      + TYPES.map(t=>{
+          let cls='pk'+(mine===t?' on':'');
+          if(s1.graded){ if(t===c.a) cls+=' right'; else if(mine===t) cls+=' wrong'; }
+          return '<button type="button" class="'+cls+'" data-i="'+i+'" data-v="'+t+'"'+(s1.graded?' disabled':'')+'>'+t+'</button>';
+        }).join('')
+      + '</div>'+res+'</li>';
+  }).join('');
+  document.querySelectorAll('#cases .pk').forEach(b=>b.addEventListener('click',()=>{ s1.ans[b.dataset.i]=b.dataset.v; renderCases(); }));
+  const n=Object.keys(s1.ans).length;
+  document.getElementById('s1').innerHTML = s1.graded
+    ? '<span class="n">'+CASES.filter((c,i)=>s1.ans[i]===c.a).length+'</span> / '+CASES.length+' 정답'
+    : n+' / '+CASES.length+' 완료';
+  document.getElementById('g1').disabled=s1.graded;
+}
+document.getElementById('g1').addEventListener('click',()=>{ s1.graded=true; renderCases(); });
+document.getElementById('r1').addEventListener('click',()=>{ s1.ans={}; s1.graded=false; renderCases(); });
+renderCases();
+
+/* ---------- 활동 2: 내가 찾은 사례 ---------- */
+const MINE = [
+  {k:'dong', name:'문화 동화', fx:'A + B = B',
+   fields:[['case','사례','예: ○○ 지역에서 …'],['a','A · 사라진 기존 문화 요소',''],['b','B · 대신 자리 잡은 외래문화 요소','']],
+   result: v => '<span class="fa">'+(v.a||'A')+'</span> + <span class="fb">'+(v.b||'B')+'</span> = <span class="fb">'+(v.b||'B')+'</span>',
+   checks:['기존 문화 요소(A)가 사라졌거나 거의 남지 않았나요?','외래문화 요소(B)만 남아 정체성을 잃었나요?']},
+  {k:'byeong', name:'문화 병존', fx:'A + B = A, B',
+   fields:[['case','사례','예: ○○ 나라에서는 …'],['a','A · 기존 문화 요소',''],['b','B · 외래문화 요소','']],
+   result: v => '<span class="fa">'+(v.a||'A')+'</span> + <span class="fb">'+(v.b||'B')+'</span> = <span class="fa">'+(v.a||'A')+'</span>, <span class="fb">'+(v.b||'B')+'</span>',
+   checks:['A와 B가 섞이지 않고 각각의 모습 그대로 남아 있나요?','한 사회 안에서 둘이 함께 존재하나요?']},
+  {k:'yung', name:'문화 융합', fx:'A + B = C',
+   fields:[['case','사례','예: ○○와 ○○가 만나 …'],['a','A · 기존 문화 요소',''],['b','B · 외래문화 요소',''],['c','C · 새로 만들어진 제3의 문화','']],
+   result: v => '<span class="fa">'+(v.a||'A')+'</span> + <span class="fb">'+(v.b||'B')+'</span> = <span class="fc">'+(v.c||'C')+'</span>',
+   checks:['A·B와 구별되는 새로운 C가 만들어졌나요?','C 안에 A와 B의 성격이 남아 있나요?']}
+];
+const KEY='lesson-culture-change-mine';
+let s2={};
+try{ s2=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ s2={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(s2)); document.getElementById('saved').textContent='자동 저장됨'; }catch(e){} }
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderMine(){
+  document.getElementById('mine').innerHTML = MINE.map(m=>{
+    const v=s2[m.k]||{};
+    return '<div class="mcard" data-k="'+m.k+'"><div class="mtop"><b>'+m.name+'</b><span class="fx">'+m.fx+'</span></div>'
+      + m.fields.map(([f,l,ph])=>'<label><span>'+l+'</span>'
+          +(f==='case'?'<textarea rows="2" data-f="'+f+'" placeholder="'+ph+'">'+esc(v[f]||'')+'</textarea>'
+                      :'<input type="text" data-f="'+f+'" value="'+esc(v[f]||'')+'">')+'</label>').join('')
+      + '<div class="formula" data-r="'+m.k+'"></div>'
+      + '<label><span>왜 '+m.name.replace('문화 ','')+'라고 판단했나요?</span><textarea rows="2" data-f="why" placeholder="공식과 연결해서 설명해 보세요.">'+esc(v.why||'')+'</textarea></label>'
+      + '<div class="chk"><span>스스로 점검</span>'+m.checks.map((c,j)=>'<label class="cb"><input type="checkbox" data-c="'+j+'"'+((v.chk||[])[j]?' checked':'')+'> '+c+'</label>').join('')+'</div>'
+      + '</div>';
+  }).join('');
+  MINE.forEach(updateFormula);
+  document.querySelectorAll('#mine .mcard').forEach(card=>{
+    const k=card.dataset.k;
+    card.querySelectorAll('[data-f]').forEach(inp=>inp.addEventListener('input',()=>{
+      s2[k]=s2[k]||{}; s2[k][inp.dataset.f]=inp.value; updateFormula(MINE.find(m=>m.k===k)); save();
+    }));
+    card.querySelectorAll('[data-c]').forEach(cb=>cb.addEventListener('change',()=>{
+      s2[k]=s2[k]||{}; s2[k].chk=s2[k].chk||[]; s2[k].chk[cb.dataset.c]=cb.checked; save();
+    }));
+  });
+}
+function updateFormula(m){
+  const v={}; const raw=s2[m.k]||{};
+  for(const f in raw) if(typeof raw[f]==='string') v[f]=esc(raw[f].trim());
+  document.querySelector('[data-r="'+m.k+'"]').innerHTML=m.result(v);
+}
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  const lines=['[내가 찾은 문화 변동 사례]'];
+  MINE.forEach(m=>{
+    const v=s2[m.k]||{};
+    const r = m.k==='dong' ? (v.a||'A')+' + '+(v.b||'B')+' = '+(v.b||'B')
+            : m.k==='byeong' ? (v.a||'A')+' + '+(v.b||'B')+' = '+(v.a||'A')+', '+(v.b||'B')
+            : (v.a||'A')+' + '+(v.b||'B')+' = '+(v.c||'C');
+    lines.push('', '■ '+m.name+' ('+m.fx+')', '사례: '+(v.case||''), '공식: '+r, '이유: '+(v.why||''));
+  });
+  const text=lines.join('\n');
+  const done=()=>{ document.getElementById('saved').textContent='복사했어요! 제출할 곳에 붙여 넣으세요.'; };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done)); }
+  else fallbackCopy(text,done);
+});
+function fallbackCopy(text,done){
+  const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta);
+}
+let armR2=false;
+document.getElementById('r2').addEventListener('click',e=>{
+  if(!armR2){ armR2=true; e.target.textContent='한 번 더 누르면 지워져요'; setTimeout(()=>{armR2=false;e.target.textContent='모두 지우기';},3000); return; }
+  armR2=false; e.target.textContent='모두 지우기'; s2={}; save(); renderMine();
+});
+renderMine();
 </script>
 </body>
 </html>

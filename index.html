@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .top h1 span{color:var(--accent)}
 .top .sub{margin:6px 0 0;color:var(--ink-2);font-size:17px}
 .top-right{display:flex;align-items:center;gap:14px}
-#clock{font-size:clamp(22px,2.4vw,34px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+#clock{cursor:pointer;font-size:clamp(22px,2.4vw,34px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .ghost{
   padding:12px 18px;border-radius:12px;border:2px solid var(--line);background:var(--paper);
   font-size:17px;font-weight:600;color:var(--ink-2)
@@ -143,7 +143,8 @@ main{padding:28px 48px 64px;max-width:1500px;margin:0 auto}
   </div>
   <div class="top-right">
     <button class="ghost" id="reloadBtn" type="button">↻ 새로고침</button>
-    <time id="clock"></time>
+    <span data-ct-slot="timer"></span>
+    <time id="clock" title="누르면 시계를 크게 띄워요"></time>
   </div>
 </header>
 <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -162,6 +163,7 @@ main{padding:28px 48px 64px;max-width:1500px;margin:0 auto}
       <button class="vbtn hide-sm" id="zFit" type="button">화면 맞춤</button>
       <button class="vbtn" id="zIn" type="button" aria-label="확대">+</button>
     </div>
+    <span data-ct-slot="both" data-ct-theme="dark"></span>
     <button class="vbtn primary" id="vFull" type="button">⛶ 전체화면</button>
   </div>
   <div class="vbody">
@@ -307,6 +309,7 @@ main{padding:28px 48px 64px;max-width:1500px;margin:0 auto}
     else openPdf(c.getAttribute('data-path'));
   });
   $('reloadBtn').addEventListener('click', function(){ location.reload(); });
+  $('clock').addEventListener('click', function(){ if (window.ClockTimer) ClockTimer.openFull('clock'); });
 
   /* ---------- 뷰어 ---------- */
   var V = { doc:null, path:null, page:1, total:0, zoom:1, task:null, seq:0 };

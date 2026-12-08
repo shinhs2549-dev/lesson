@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 환경 문제 해결을 위한 다양한 노력</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#1f1f1f;
+    --navy:#1e3550;
+    --yellow:#f3c433;
+    --beige:#ddd4b5;
+    --red:#c3362b;
+    --green:#d9ebb8;
+    --link:#1d5fae;
+  }
+  *{box-sizing:border-box}
+  html{font-size:clamp(16px,1.3vw,22px)}
+  body{
+    margin:0;background:#efede6;color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.75;word-break:keep-all;overflow-wrap:break-word;
+  }
+  .page{max-width:1120px;margin:0 auto;background:#fff;padding:2.2rem 2.4rem 4rem;min-height:100vh}
+
+  /* 단원 머리 */
+  .unit{display:flex;align-items:center;gap:1rem;padding-bottom:.7rem;border-bottom:3px solid var(--navy);margin-bottom:.4rem}
+  .unit .no{background:var(--navy);color:var(--yellow);font-weight:900;font-size:2.3rem;line-height:1;padding:.45rem 1rem;border-radius:1rem;letter-spacing:-.02em}
+  .unit h1{margin:0;font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+  .src{font-size:.8rem;color:#777;text-align:right;margin:0 0 1.4rem}
+
+  /* 핵심 개념 */
+  .concept{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;background:var(--green);border-radius:.7rem;padding:.55rem 1.1rem;margin:.4rem 0 1.2rem;font-size:.95rem}
+  .concept b{color:#2f5a12;margin-right:.2rem}
+  .concept span::before{content:"□ ";color:#555}
+
+  /* 대단원 소제목 */
+  h2{display:flex;align-items:center;gap:.5rem;font-size:1.45rem;font-weight:800;margin:2rem 0 .8rem}
+  h2 .sq{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;background:var(--navy);color:#fff;border-radius:.3rem;font-size:1rem}
+  h3{font-size:1.2rem;font-weight:800;margin:1.6rem 0 .6rem}
+
+  .item{display:flex;gap:.45rem;margin:.55rem 0}
+  .item>.n{flex:none}
+  .item>.b{flex:1}
+  .sub{margin-left:1.6rem}
+  .lbl{font-weight:700}
+
+  .note{color:var(--red);font-size:.85rem;line-height:1.5;margin:.15rem 0 .1rem 0;padding-left:.9rem;position:relative}
+  .note::before{content:"";position:absolute;left:0;top:.15rem;width:.5rem;height:.65rem;border-left:1.5px solid var(--red);border-bottom:1.5px solid var(--red)}
+
+  .jaryo{display:inline-block;background:var(--navy);color:#fff;font-size:.7rem;font-weight:700;padding:.05rem .45rem;border-radius:.3rem;vertical-align:.15em;margin-left:.3rem}
+
+  /* 표 */
+  table{width:100%;border-collapse:collapse;border-top:2px solid #333;border-bottom:2px solid #333;margin:.5rem 0 1rem}
+  th{background:var(--beige);width:21%;font-weight:600;text-align:center;padding:.7rem .6rem;border-bottom:1px solid #777;border-right:1px solid #777;line-height:1.5}
+  td{padding:.6rem 1rem;border-bottom:1px solid #777}
+  tr:last-child th,tr:last-child td{border-bottom:none}
+  td ul{margin:0;padding:0;list-style:none}
+  td li{position:relative;padding-left:.9rem;margin:.2rem 0}
+  td li::before{content:"•";position:absolute;left:0}
+
+  table.grid3 thead th{width:auto;font-weight:700;border-right:1px solid #777}
+  table.grid3 tbody th{width:17%}
+  table.grid3 td{width:41.5%;border-right:1px solid #777;vertical-align:middle}
+  table.grid3 td:last-child{border-right:none}
+  .more{margin:2rem 0 0;text-align:right;font-size:.95rem}
+
+  /* 용어 버튼 */
+  .term{
+    font:inherit;color:var(--link);background:none;border:none;padding:0;margin:0;cursor:pointer;
+    font-weight:700;border-bottom:2px dotted var(--link);line-height:inherit;
+  }
+  .term:hover,.term:focus-visible{background:#e6f0fb;outline:none}
+  th .term{color:#123f75}
+
+  /* 아래에서 올라오는 창 */
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s}
+  .sheet{
+    position:fixed;left:50%;bottom:0;width:min(760px,100%);
+    transform:translate(-50%,105%);visibility:hidden;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;
+    background:#fff;border-radius:1.3rem 1.3rem 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);
+    padding:1rem 1.8rem 2.2rem;max-height:75vh;overflow:auto;
+  }
+  .sheet .grab{width:3rem;height:.3rem;background:#ccc;border-radius:1rem;margin:0 auto 1rem}
+  .sheet .tag{display:inline-block;font-size:.75rem;font-weight:700;color:#2f5a12;background:var(--green);border-radius:.3rem;padding:.05rem .5rem}
+  .sheet h4{margin:.5rem 0 .6rem;font-size:1.5rem;font-weight:800}
+  .sheet h4 small{font-size:.9rem;font-weight:500;color:#666;margin-left:.3rem}
+  .sheet p{margin:0;font-size:1.1rem;line-height:1.8}
+  .sheet .x{position:absolute;top:.9rem;right:1rem;width:2.4rem;height:2.4rem;border:none;background:#f1f1f1;border-radius:50%;font-size:1.1rem;cursor:pointer}
+  body.open .backdrop{opacity:1;pointer-events:auto}
+  body.open .sheet{transform:translate(-50%,0);visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+
+  @media (max-width:640px){
+    .page{padding:1.4rem 1rem 3rem}
+    th{width:28%}
+    td{padding:.5rem .6rem}
+    .sub{margin-left:.8rem}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="unit">
+    <span class="no">03</span>
+    <h1>환경 문제 해결을 위한 다양한 노력</h1>
+  </div>
+  <p class="src">EBS 개념완성 통합사회1 · Ⅲ. 자연환경과 인간</p>
+
+  <div class="concept"><b>핵심 개념</b><span>환경 문제</span><span>지구 온난화</span><span>열대림 파괴</span><span>사막화</span><span>산성비</span><span>미세 플라스틱</span><span>미세 먼지</span><span>오존층 파괴</span></div>
+
+  <!-- ===================== 1 ===================== -->
+  <h2><span class="sq">1</span>환경 문제의 원인과 종류</h2>
+
+  <h3>1. 환경 문제의 원인</h3>
+  <div class="item"><span class="n">(1)</span><div class="b">산업 발달, 인구 증가에 따른 자원 소비의 증가</div></div>
+  <div class="item"><span class="n">(2)</span><div class="b">무분별한 자연 개발에 따른 생태계 파괴</div></div>
+
+  <h3>2. 환경 문제의 특징</h3>
+  <div class="item"><span class="n">(1)</span><div class="b"><button class="term" data-t="selfpurify">자정 능력</button>의 한계를 넘어서 인간의 생존을 위협할 수준임</div></div>
+  <div class="item"><span class="n">(2)</span><div class="b">환경 문제가 발생한 지역이나 국가의 경계를 넘어 인접한 지역이나 국가 및 전 지구에 영향을 미치는 경우가 많음</div></div>
+  <div class="item"><span class="n">(3)</span><div class="b">현세대뿐만 아니라 미래 세대의 생존까지 위협할 수 있음</div></div>
+
+  <h3>3. 다양한 환경 문제</h3>
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">우리나라의 환경 문제:</span> 인구와 산업 시설의 밀집으로 도시에서의 환경 문제 심화, 최근 미세 먼지 문제 심화 등
+    <div class="note">미세 먼지: 눈으로 분간하기 어려운 지름 10마이크로미터(㎛) 이하의, 아주 작은 먼지를 말한다.</div></div></div>
+
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">전 지구적 피해를 유발하는 지구 온난화</span><span class="jaryo">자료 ①</span></div></div>
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b">원인: 화석 에너지 소비 증가로 인한 <button class="term" data-t="greenhouse">온실가스</button> 배출량 증가</div></div>
+    <div class="item"><span class="n">②</span><div class="b">영향: 극지방의 빙하 면적 감소, 해수면 상승 → 저지대 침수, 기상 이변 발생</div></div>
+  </div>
+
+  <div class="item"><span class="n">(3)</span><div class="b"><span class="lbl">환경 문제의 종류</span><span class="jaryo">자료 ②</span></div></div>
+  <table class="grid3">
+    <thead><tr><th>유형</th><th>원인</th><th>영향</th></tr></thead>
+    <tbody>
+      <tr><th>산성비</th><td>공장 매연, 자동차 배기가스 증가 등</td><td>토양과 바닷물의 산성화, 풀이나 나무가 말라 죽는 고사(枯死) 등</td></tr>
+      <tr><th>오존층 파괴</th><td><button class="term" data-t="cfcs">염화 플루오린화 탄소(CFCs)</button>의 사용 증가 등</td><td>피부암, 안과 질환 증가, 농작물 수확량 감소 등</td></tr>
+      <tr><th>열대림 파괴</th><td>무분별한 벌목과 개간, 목축 등</td><td>동식물의 서식지 감소, 생물종 다양성 감소, 지구 온난화 가속화 등</td></tr>
+      <tr><th>사막화</th><td>극심한 가뭄과 인간의 과도한 경작과 목축 등</td><td>토양의 황폐화, 사막 면적 확대로 인한 황사 빈도 증가 등</td></tr>
+      <tr><th>미세 먼지</th><td>자동차와 발전소의 오염 물질과 국외에서 유입된 오염 물질 등</td><td>대기 중의 농도 증가로 호흡기 질환 증가 등</td></tr>
+      <tr><th>해양 오염</th><td>선박에서 유출되는 원유, 바다로 버려지는 쓰레기와 오폐수 등</td><td>바닷물이 오염되고 바다에 쓰레기가 쌓여 쓰레기 섬을 만드는 등 해양 환경 훼손 등
+        <div class="note">쓰레기 섬: 바다로 유입된 쓰레기는 해류의 흐름이 약한 곳에 모여 쓰레기 섬을 형성한다.</div></td></tr>
+      <tr><th>미세 플라스틱</th><td>플라스틱으로 만들어진 일회용품의 과도한 사용과 배출 등
+        <div class="note">미세 플라스틱: 크기 5mm 이하의 작은 플라스틱으로 해양 생태계 파괴의 원인이 된다.</div></td><td>인간의 몸속에 침투하여 생명을 위협, 물과 생태계 오염 등</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===================== 2 ===================== -->
+  <h2><span class="sq">2</span>환경 문제를 해결하기 위한 다양한 노력</h2>
+  <div class="concept"><b>핵심 개념</b><span>국제 협약</span><span>정부의 노력</span><span>시민 사회의 노력</span><span>기업의 노력</span><span>생태시민으로서의 노력</span></div>
+
+  <h3>1. 환경 문제의 해결 방향</h3>
+  <div class="item"><span class="n">(1)</span><div class="b">개인이나 개별 국가만의 노력으로 해결하기 어려우며, 국제적 협력이 필요</div></div>
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">주요 국제 협약</span><span class="jaryo">자료 ③</span></div></div>
+  <table>
+    <tr><th>람사르 협약</th><td>습지의 파괴를 막고 물새가 서식하는 습지대 보호</td></tr>
+    <tr><th>몬트리올 의정서</th><td>오존층 보호를 위해 <button class="term" data-t="cfcs">염화 플루오린화 탄소</button>의 사용 금지</td></tr>
+    <tr><th>바젤 협약</th><td>유해 폐기물의 국가 간 이동 및 처리 통제</td></tr>
+    <tr><th>파리 협정</th><td>기후변화를 막기 위해 선진국, 개발 도상국 등 모든 참여국의 온실가스 감축</td></tr>
+  </table>
+
+  <h3>2. 환경 문제 해결을 위한 노력</h3>
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">정부의 노력</span></div></div>
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b">국제 사회의 노력에 대한 참여: <button class="term" data-t="ets">온실가스 배출권 거래 제도</button>에 참여</div></div>
+    <div class="item"><span class="n">②</span><div class="b">적정한 환경 기준에 대한 법률적·제도적 정비</div></div>
+  </div>
+  <table>
+    <tr><th>환경 오염<br>발생 규제</th><td>오염 물질 배출 사업자 또는 소비자의 처벌 및 부담금 부과</td></tr>
+    <tr><th>환경 오염<br>발생 예방</th><td><ul>
+      <li>친환경 산업 육성, 친환경 제품에 관한 정보 제공 등</li>
+      <li>「환경 정책 기본법」, 「자연환경 보전법」 등의 법률 제정 및 <button class="term" data-t="eia">환경 영향 평가 제도</button> 등의 제도 시행</li>
+    </ul></td></tr>
+  </table>
+  <div class="sub">
+    <div class="item"><span class="n">③</span><div class="b">정부, 시민 사회, 기업 등이 환경 문제 해결에 참여할 수 있는 협력 체제 구축</div></div>
+  </div>
+
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">기업의 노력</span></div></div>
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b">제품의 생산, 유통, 폐기 과정에서 환경에 미치는 영향을 고려</div></div>
+    <div class="item"><span class="n">②</span><div class="b">사회적 책임을 가지고 환경에 미치는 부정적 영향을 최소화해야 함</div></div>
+  </div>
+  <table>
+    <tr><th>생산</th><td><ul>
+      <li>오염 물질 정화 시설 설치 및 노후 시설 교체</li>
+      <li>친환경 기술 개발 및 친환경 제품의 생산</li>
+      <li>에너지 고효율 제품의 생산과 태양광, 풍력 등 신·재생 에너지 개발 등의 환경 기술 개발에 투자</li>
+      <li>기술 혁신을 통해 오염 물질 배출을 최소화하고 RE100에 참여
+        <div class="note">RE100: 기업이 사용하는 전력 100%를 재생 에너지로 충당하겠다는 캠페인이다.</div></li>
+    </ul></td></tr>
+    <tr><th>유통</th><td>유통 과정 간소화 및 친환경 상품 우선 공급 및 진열</td></tr>
+    <tr><th>폐기</th><td>과대 포장 지양, 폐기물을 회수하여 재활용·재가공하여 새로운 제품 생산</td></tr>
+  </table>
+
+  <div class="item"><span class="n">(3)</span><div class="b"><span class="lbl">시민 사회의 노력</span><span class="jaryo">자료 ④</span></div></div>
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b">환경 문제 해결 과정에서 정부, 기업, 시민 간 가교 역할</div></div>
+    <div class="item"><span class="n">②</span><div class="b">시민 단체의 주요 기능
+      <div class="note">시민 단체: 공익 추구를 위해 시민을 중심으로 자발적으로 결성한 비정부 기구(NGO)로 그린피스와 세계자연기금이 대표적이다.</div></div></div>
+  </div>
+  <table>
+    <tr><th>감시 기능</th><td><ul>
+      <li>환경 오염 유발 행위에 대한 견제 및 환경 문제 관련 현장 조사</li>
+      <li>여론 형성을 통해 정부의 환경 정책 결정 과정에 의견 제시</li>
+    </ul></td></tr>
+    <tr><th>지원 기능</th><td><ul>
+      <li>환경 운동을 비롯한 다양한 환경 보호 활동 기획 및 참여 유도</li>
+      <li>환경 보호 실천 방안 교육</li>
+    </ul></td></tr>
+  </table>
+
+  <div class="item"><span class="n">(4)</span><div class="b"><span class="lbl">생태시민으로서의 노력</span><span class="jaryo">자료 ⑤</span></div></div>
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b">생태 전환적 사고를 바탕으로 생태시민으로서의 자질 함양</div></div>
+    <div class="item"><span class="n">②</span><div class="b">생태 감수성을 바탕으로 인간과 자연이 유기적으로 연결되어 있음을 인식</div></div>
+    <div class="item"><span class="n">③</span><div class="b">일상생활에서 친환경적인 생활 방식을 실천하며, <button class="term" data-t="green">녹색 소비</button>를 실천
+      <div class="note">옷을 구매할 때 환경에 부담을 주는 패스트 패션보다는 오래 입을 수 있는 옷을 구매한다.</div></div></div>
+  </div>
+
+  <p class="more"><button class="term" data-t="days">📅 지구를 살리는 환경 기념일</button></p>
+
+</div>
+
+<!-- 용어 풀이 창 -->
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <button class="x" id="closeBtn" aria-label="닫기">✕</button>
+  <span class="tag">용어 풀이</span>
+  <h4 id="sheetTitle"></h4>
+  <p id="sheetBody"></p>
+</div>
+
+<script>
+const GLOSSARY = {
+  selfpurify: {t:"자정 능력", d:"오염된 땅이나 물 등이 물리·화학·생물학적 작용으로 저절로 깨끗해지는 자연의 능력을 의미한다."},
+  greenhouse: {t:"온실 효과", d:"태양에서 방출되는 복사 에너지를 지구가 흡수하고 지구의 복사 에너지를 우주로 방출하는 과정에서 우주로 빠져나가야 할 온실가스가 지구 복사 에너지를 흡수하여 지구 대기의 평균 기온을 높이는 현상이다."},
+  cfcs:       {t:"염화 플루오린화 탄소", e:"CFCs", d:"프레온 가스라고도 불리는 염소와 불소를 포함한 유기 화합물을 일컫는다. 주로 냉장고나 에어컨 등의 냉매, 단열제 등으로 사용된다."},
+  ets:        {t:"온실가스 배출권 거래 제도", d:"정부가 온실가스를 배출하는 사업장을 대상으로 일 년 단위로 배출권을 할당하여 그 범위 내에서 온실가스를 배출할 수 있도록 한다. 그리고 사업장의 온실가스 배출량을 평가하여 여분 또는 부족분의 온실가스에 대해서는 사업장 간 거래를 허용하는 제도이다."},
+  eia:        {t:"환경 영향 평가 제도", d:"정부 기관 또는 민간에서 대규모 개발 사업을 계획할 때 개발 사업이 환경에 미치는 영향을 미리 예측, 평가해 개발 사업이 환경에 미치는 악영향을 예방하는 제도이다."},
+  green:      {t:"녹색 소비", d:"제품을 구매, 사용, 폐기하는 전 과정에 걸쳐 친환경적인 가치를 고려하는 소비 행위를 의미한다."},
+  days:       {t:"지구를 살리는 환경 기념일", d:"환경 기념일은 환경 문제의 심각성을 알리기 위해 지정한 날로 3월 22일은 세계 물의 날, 7월 3일은 세계 비닐봉지 없는 날, 9월 22일은 세계 차 없는 날, 10월 1일은 세계 채식인의 날 등 다양한 기념일이 있다."}
+};
+
+const sheet = document.getElementById('sheet');
+const title = document.getElementById('sheetTitle');
+const body  = document.getElementById('sheetBody');
+let lastBtn = null;
+
+function openTerm(key, btn){
+  const g = GLOSSARY[key]; if(!g) return;
+  title.innerHTML = g.t + (g.e ? '<small>(' + g.e + ')</small>' : '');
+  body.textContent = g.d;
+  lastBtn = btn;
+  document.body.classList.add('open');
+  document.getElementById('closeBtn').focus();
+}
+function closeTerm(){
+  document.body.classList.remove('open');
+  if(lastBtn) lastBtn.focus();
+}
+document.querySelectorAll('.term').forEach(b=>{
+  b.addEventListener('click', ()=>openTerm(b.dataset.t, b));
+});
+document.getElementById('backdrop').addEventListener('click', closeTerm);
+document.getElementById('closeBtn').addEventListener('click', closeTerm);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeTerm(); });
+</script>
+</body>
+</html>

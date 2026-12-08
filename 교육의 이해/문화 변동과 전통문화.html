@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 문화 변동과 전통문화</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#1f1f1f;
+    --navy:#1e3550;
+    --yellow:#f3c433;
+    --beige:#ddd4b5;
+    --red:#c3362b;
+    --green:#d9ebb8;
+    --link:#1d5fae;
+  }
+  *{box-sizing:border-box}
+  html{font-size:clamp(16px,1.3vw,22px)}
+  body{
+    margin:0;background:#efede6;color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.75;word-break:keep-all;overflow-wrap:break-word;
+  }
+  .page{max-width:1120px;margin:0 auto;background:#fff;padding:2.2rem 2.4rem 4rem;min-height:100vh}
+
+  /* 단원 머리 */
+  .unit{display:flex;align-items:center;gap:1rem;padding-bottom:.7rem;border-bottom:3px solid var(--navy);margin-bottom:.4rem}
+  .unit .no{background:var(--navy);color:var(--yellow);font-weight:900;font-size:2.3rem;line-height:1;padding:.45rem 1rem;border-radius:1rem;letter-spacing:-.02em}
+  .unit h1{margin:0;font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+  .src{font-size:.8rem;color:#777;text-align:right;margin:0 0 1.4rem}
+
+  /* 핵심 개념 */
+  .concept{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;background:var(--green);border-radius:.7rem;padding:.55rem 1.1rem;margin:.4rem 0 1.2rem;font-size:.95rem}
+  .concept b{color:#2f5a12;margin-right:.2rem}
+  .concept span::before{content:"□ ";color:#555}
+
+  /* 대단원 소제목 */
+  h2{display:flex;align-items:center;gap:.5rem;font-size:1.45rem;font-weight:800;margin:2rem 0 .8rem}
+  h2 .sq{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;background:var(--navy);color:#fff;border-radius:.3rem;font-size:1rem}
+  h3{font-size:1.2rem;font-weight:800;margin:1.6rem 0 .6rem}
+
+  .item{display:flex;gap:.45rem;margin:.55rem 0}
+  .item>.n{flex:none}
+  .item>.b{flex:1}
+  .sub{margin-left:1.6rem}
+  .lbl{font-weight:700}
+
+  .note{color:var(--red);font-size:.85rem;line-height:1.5;margin:.15rem 0 .1rem 0;padding-left:.9rem;position:relative}
+  .note::before{content:"";position:absolute;left:0;top:.15rem;width:.5rem;height:.65rem;border-left:1.5px solid var(--red);border-bottom:1.5px solid var(--red)}
+
+  .jaryo{display:inline-block;background:var(--navy);color:#fff;font-size:.7rem;font-weight:700;padding:.05rem .45rem;border-radius:.3rem;vertical-align:.15em;margin-left:.3rem}
+
+  /* 표 */
+  table{width:100%;border-collapse:collapse;border-top:2px solid #333;border-bottom:2px solid #333;margin:.5rem 0 1rem}
+  th{background:var(--beige);width:21%;font-weight:600;text-align:center;padding:.7rem .6rem;border-bottom:1px solid #777;border-right:1px solid #777;line-height:1.5}
+  td{padding:.6rem 1rem;border-bottom:1px solid #777}
+  tr:last-child th,tr:last-child td{border-bottom:none}
+  td ul{margin:0;padding:0;list-style:none}
+  td li{position:relative;padding-left:.9rem;margin:.2rem 0}
+  td li::before{content:"•";position:absolute;left:0}
+
+  /* 용어 버튼 */
+  .term{
+    font:inherit;color:var(--link);background:none;border:none;padding:0;margin:0;cursor:pointer;
+    font-weight:700;border-bottom:2px dotted var(--link);line-height:inherit;
+  }
+  .term:hover,.term:focus-visible{background:#e6f0fb;outline:none}
+  th .term{color:#123f75}
+
+  /* 아래에서 올라오는 창 */
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s}
+  .sheet{
+    position:fixed;left:50%;bottom:0;width:min(760px,100%);
+    transform:translate(-50%,105%);visibility:hidden;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;
+    background:#fff;border-radius:1.3rem 1.3rem 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);
+    padding:1rem 1.8rem 2.2rem;max-height:75vh;overflow:auto;
+  }
+  .sheet .grab{width:3rem;height:.3rem;background:#ccc;border-radius:1rem;margin:0 auto 1rem}
+  .sheet .tag{display:inline-block;font-size:.75rem;font-weight:700;color:#2f5a12;background:var(--green);border-radius:.3rem;padding:.05rem .5rem}
+  .sheet h4{margin:.5rem 0 .6rem;font-size:1.5rem;font-weight:800}
+  .sheet h4 small{font-size:.9rem;font-weight:500;color:#666;margin-left:.3rem}
+  .sheet p{margin:0;font-size:1.1rem;line-height:1.8}
+  .sheet .x{position:absolute;top:.9rem;right:1rem;width:2.4rem;height:2.4rem;border:none;background:#f1f1f1;border-radius:50%;font-size:1.1rem;cursor:pointer}
+  body.open .backdrop{opacity:1;pointer-events:auto}
+  body.open .sheet{transform:translate(-50%,0);visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+
+  @media (max-width:640px){
+    .page{padding:1.4rem 1rem 3rem}
+    th{width:28%}
+    td{padding:.5rem .6rem}
+    .sub{margin-left:.8rem}
+  }
+
+  .dash{padding-left:.6rem;margin:.05rem 0}
+  .note.top{margin:-.3rem 0 .3rem;font-size:.85rem}
+  h2 .jaryo{font-size:.55em}
+
+  /* 시트 공통 */
+  .sheet h4 small{font-size:.9rem;font-weight:500;color:#666;margin-left:.3rem}
+  .flags{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:.4rem 0 1rem}
+  .flags figure{margin:0;text-align:center}
+  .flag{width:100%;height:auto;border:1px solid #ccc;display:block}
+  .flags figcaption{font-size:.85rem;margin-top:.25rem}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem;margin-top:.6rem}
+  .opt{font:inherit;font-weight:700;font-size:1.1rem;border:2px solid #d5d0c0;background:#fbfaf5;border-radius:.7rem;padding:.7rem;cursor:pointer}
+  .opt.on{border-color:#2d6cc0;background:#e8f0fb;color:#2d6cc0}
+
+  table.grid3 thead th{width:auto;font-weight:700;border-right:1px solid #777}
+  table.grid3 tbody th{width:17%}
+  table.grid3 td{width:41.5%;border-right:1px solid #777;vertical-align:middle}
+  table.grid3 td:last-child{border-right:none}
+  .more-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;font-size:.9rem;color:#555;background:#f6f4ec;border-radius:.5rem;padding:.4rem .8rem;margin:.2rem 0 .8rem}
+  .more-row::before{content:"📌";}
+  .fx{display:inline-block;margin-left:.6rem;font-family:"Pretendard",sans-serif;font-weight:800;font-size:.9rem;color:#fff;background:var(--navy);border-radius:.35rem;padding:.05rem .55rem;letter-spacing:.03em}
+  ul.dots{margin:.3rem 0 0;padding:0;list-style:none}
+  ul.dots li{position:relative;padding-left:.9rem;margin:.25rem 0}
+  ul.dots li::before{content:"•";position:absolute;left:0}
+  table.mini{width:100%;border-collapse:collapse;border-top:2px solid #333;border-bottom:2px solid #333;margin:.4rem 0 .8rem;font-size:1.05rem}
+  table.mini th{background:var(--green);width:30%}
+  .sheet .foot{font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="unit">
+    <span class="no">02</span>
+    <h1>문화 변동과 전통문화</h1>
+  </div>
+  <p class="src">EBS 개념완성 통합사회1 · Ⅳ. 문화와 다양성</p>
+
+  <div class="concept"><b>핵심 개념</b><span>내재적 요인</span><span>외재적 요인</span><span>문화 동화</span><span>문화 병존</span><span>문화 융합</span></div>
+
+  <!-- ===================== 1 ===================== -->
+  <h2><span class="sq">1</span>문화 변동의 요인과 양상</h2>
+
+  <h3>1. 문화 변동의 의미와 요인</h3>
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">의미:</span> 문화가 새로운 문화 요소의 등장이나 다른 문화와의 접촉을 통해 끊임없이 상호 작용하면서 변화하는 현상</div></div>
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">문화 변동의 요인</span></div></div>
+
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b"><button class="term" data-t="factors">내재적 요인</button>: 발명, 발견</div></div>
+  </div>
+  <table class="grid3">
+    <thead><tr><th>구분</th><th>의미</th><th>사례</th></tr></thead>
+    <tbody>
+      <tr><th>발명</th><td>존재하지 않았던 기술이나 사물 등을 새롭게 만들어 내는 행위나 그 결과물</td><td>증기 기관, 바퀴, 자동차 등</td></tr>
+      <tr><th>발견</th><td>이미 존재하고 있었으나 알려지지 않았던 사물이나 원리 등을 찾아내는 행위나 그 결과물</td><td>불, 비타민, 지하자원 등</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub">
+    <div class="item"><span class="n">②</span><div class="b"><button class="term" data-t="factors">외재적 요인</button>: 문화 전파<span class="jaryo">자료 ①</span>
+      <div class="note">교통, 통신의 발달은 문화 변동의 외재적 요인을 더욱 확대시킨다.</div></div></div>
+  </div>
+  <table class="grid3">
+    <thead><tr><th>구분</th><th>의미</th><th>사례</th></tr></thead>
+    <tbody>
+      <tr><th>직접 전파</th><td>서로 다른 문화를 향유하는 사람들 간의 직접적인 접촉에 의한 전파</td><td>교역, 전쟁, 혼인 등에 의한 음식의 전파 등</td></tr>
+      <tr><th>간접 전파</th><td>인쇄물, 텔레비전, 인터넷 등과 같은 매개체를 통해 이루어지는 전파</td><td>대중 매체(인터넷) 등을 통한 음악 전파 등</td></tr>
+      <tr><th>자극 전파</th><td>다른 사회의 문화 요소에서 아이디어를 얻거나 자극을 받아 새로운 문화 요소가 만들어지는 것</td><td>알파벳에서 착안하여 발명한 체로키 문자 등</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. 문화 변동의 양상<span class="jaryo">자료 ②</span></h3>
+  <p class="more-row">함께 알아 두기 <button class="term" data-t="contact">문화 접변</button> <button class="term" data-t="forced">강제적·자발적 문화 접변</button> <button class="term" data-t="formula">문화 변동 양상 공식</button></p>
+
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">문화 동화</span><span class="fx">A + B = B</span>
+    <div class="note">문화적 정체성이 약한 상태에서 외래문화가 유입될 경우 문화 동화가 나타날 가능성이 높다.</div></div></div>
+  <table>
+    <tr><th>의미</th><td>한 사회의 문화 요소가 다른 사회 문화 체계 속에 흡수되어 정체성을 상실하는 현상</td></tr>
+    <tr><th>특징</th><td>전통문화의 상실로 인해 구성원들에게 정체성의 혼란이 발생, 문화적 다양성 훼손</td></tr>
+    <tr><th>사례</th><td>유럽인의 문화와 접촉한 아메리카 원주민이 자기 문화를 상실한 것</td></tr>
+  </table>
+
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">문화 병존</span><span class="fx">A + B = A, B</span></div></div>
+  <table>
+    <tr><th>의미</th><td>서로 다른 사회의 문화 요소가 한 사회의 문화 체계 속에서 함께 존재하는 현상</td></tr>
+    <tr><th>특징</th><td>각 사회의 문화적 정체성이 유지되면서 문화적 다양성에 기여함</td></tr>
+    <tr><th>사례</th><td>자국을 식민 지배한 나라의 언어와 자국의 전통 언어를 공용어로 함께 사용하는 것</td></tr>
+  </table>
+
+  <div class="item"><span class="n">(3)</span><div class="b"><span class="lbl">문화 융합</span><span class="fx">A + B = C</span></div></div>
+  <table>
+    <tr><th>의미</th><td>기존 문화 요소와 외래문화 요소가 결합하여 기존 문화 요소들의 성격이 유지되면서도 다른 성격을 지닌 제3의 문화를 형성하는 현상</td></tr>
+    <tr><th>특징</th><td><ul>
+      <li>외래문화 요소를 문화 수용자가 재해석하고 재구성한 결과임</li>
+      <li>다른 사회의 문화 요소를 받아들일 때 자문화 정체성을 상실하지 않음</li>
+    </ul></td></tr>
+    <tr><th>사례</th><td>아프리카계 흑인들의 고유 음악과 서양 음악이 결합되어 만들어진 재즈</td></tr>
+  </table>
+
+  <!-- ===================== 2 ===================== -->
+  <h2><span class="sq">2</span>전통문화의 의의와 창조적 계승</h2>
+  <div class="concept"><b>핵심 개념</b><span>전통문화</span><span>창조적 계승</span></div>
+
+  <h3>1. 전통문화가 현대 사회에서 가지는 의의</h3>
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">전통문화의 의미:</span> 한 사회에서 과거에 형성되어 세대 간 전승을 통해 오늘날까지 사람들의 생활에 영향을 미치고 있는 고유한 문화</div></div>
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">사례:</span> 농경 문화에서 비롯된 협동과 상부상조의 정신, 효 사상, 김치, 온돌, <button class="term" data-t="sesi">세시 풍속</button> 등
+    <div class="note">상부상조: 서로 의지하고 도와주는 것</div></div></div>
+  <div class="item"><span class="n">(3)</span><div class="b"><span class="lbl">전통문화의 기능</span><span class="jaryo">자료 ③</span></div></div>
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b">사회 구성원의 <button class="term" data-t="bond">유대감</button>을 강화하고, 사회 유지와 통합에 기여함</div></div>
+    <div class="item"><span class="n">②</span><div class="b"><button class="term" data-t="identity">문화 정체성</button>을 유지하고 자긍심을 고취시킴</div></div>
+    <div class="item"><span class="n">③</span><div class="b">세계 문화의 다양성 증진에 기여함</div></div>
+    <div class="item"><span class="n">④</span><div class="b">국가 이미지 개선, <button class="term" data-t="industry">문화 산업</button> 육성에 기여함</div></div>
+  </div>
+
+  <h3>2. 전통문화의 창조적 계승</h3>
+  <div class="note top">옛것을 본받아 새로운 것을 창조한다는 법고창신(法古創新)처럼 전통문화가 새로운 창조의 기본이 될 수 있다.</div>
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">전통문화의 창조적 계승의 의미:</span> 고유의 전통문화를 지켜 내는 것뿐만 아니라 전통문화가 가진 가치를 깨닫고 시대적 변화에 맞게 재창조한다는 것</div></div>
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">전통문화의 창조적 계승을 위해 필요한 태도:</span> 우리 전통문화의 정체성을 유지하면서도 다른 나라의 문화를 능동적으로 수용하는 자세가 필요함</div></div>
+  <div class="item"><span class="n">(3)</span><div class="b"><span class="lbl">전통문화의 창조적 계승 방안</span><span class="jaryo">자료 ④</span></div></div>
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b">필요성: 교통·통신 수단의 발달에 따라 세계화가 진행되면서 문화 간의 접촉과 교류가 활발해지고 있어 창조적 계승이 필요해짐</div></div>
+    <div class="item"><span class="n">②</span><div class="b">전통문화의 창조적 계승 방안
+      <ul class="dots">
+        <li>전통문화를 현대적으로 재평가함</li>
+        <li>전통문화가 현대 사회의 새로운 문화 요소들과 조화를 이룰 수 있도록 재구성하거나 개선함</li>
+        <li>새로운 문화 요소나 외래문화 요소를 비판적으로 수용하여 전통문화와의 조화를 이루려는 노력이 필요함</li>
+        <li>외래문화의 장점을 주체적으로 받아들이는 한편 전통문화의 가치를 발견하고 창조적으로 계승함</li>
+      </ul></div></div>
+  </div>
+
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <button class="x" id="closeBtn" aria-label="닫기">✕</button>
+  <div id="sheetBody"></div>
+</div>
+
+<script>
+const mini = rows => '<table class="mini">'+rows.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</table>';
+
+const GLOSSARY = {
+  factors:  {t:"문화 변동의 내재적 요인과 외재적 요인",
+             html:()=>mini([['내재적 요인','한 사회 내부에서 새롭게 등장하여 그 사회의 문화 변동을 초래함'],
+                            ['외재적 요인','다른 사회의 문화 체계와 접촉 및 교류를 통해 다른 문화 요소가 전해져 문화 변동을 초래함']])},
+  contact:  {t:"문화 접변", d:"서로 다른 사회가 비교적 장기간에 걸쳐 접촉하면서 문화 전파 등에 의해 문화 요소의 교류가 이루어짐으로써 한쪽 사회 또는 양쪽 사회 모두의 문화 체계에서 변화가 나타나는 현상을 의미한다."},
+  forced:   {t:"강제적 문화 접변, 자발적 문화 접변",
+             html:()=>mini([['강제적<br>문화 접변','정복 등과 같은 지배적 입장에 있는 사회의 문화 요소가 피지배 사회에 강제적으로 이식되어 나타나는 문화 변동'],
+                            ['자발적<br>문화 접변','스스로 다른 사회의 문화 요소를 자기 사회의 문화 체계 속으로 받아들임으로써 나타나는 문화 변동']])},
+  formula:  {t:"문화 변동 양상",
+             html:()=>mini([['문화 동화','A + B = B'],['문화 병존','A + B = A, B'],['문화 융합','A + B = C']])
+                     +'<p class="foot">* A는 전통문화 요소, B는 외래문화 요소, C는 제3의 문화 요소, ‘+’는 문화 교류, ‘=’는 결과를 의미함</p>'},
+  sesi:     {t:"세시 풍속", d:"세시 풍속은 음력 정월부터 섣달까지 해마다 같은 시기에 반복되어 전해 오는 고유의 풍속이다. 오늘날 전통적인 세시 풍속은 퇴색했지만 정월 보름, 설날과 추석, 동지 등의 풍속은 전승되고 있다."},
+  bond:     {t:"유대감", d:"여러 개인이나 한 집단에 속한 여러 개인들 사이에 연결되어 있는 공통된 느낌을 의미한다."},
+  identity: {t:"문화 정체성", d:"다른 문화와 구별되는 한 문화의 고유한 특성이다."},
+  industry: {t:"문화 산업", d:"문화 예술의 상품화를 통해 부가 가치를 창출해 내는 산업이다."}
+};
+
+const sheetBody=document.getElementById('sheetBody');
+let lastBtn=null;
+function openSheet(html,btn){ sheetBody.innerHTML=html; lastBtn=btn||null; document.body.classList.add('open'); document.getElementById('closeBtn').focus(); }
+function closeSheet(){ document.body.classList.remove('open'); if(lastBtn) lastBtn.focus(); }
+document.getElementById('backdrop').addEventListener('click',closeSheet);
+document.getElementById('closeBtn').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+document.querySelectorAll('.term').forEach(b=>b.addEventListener('click',()=>{
+  const g=GLOSSARY[b.dataset.t]; if(!g) return;
+  openSheet('<span class="tag">용어 풀이</span><h4>'+g.t+'</h4>'+(g.html?g.html():'')+(g.d?'<p>'+g.d+'</p>':''), b);
+}));
+</script>
+</body>
+</html>

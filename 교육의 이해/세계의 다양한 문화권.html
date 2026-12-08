@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 세계의 다양한 문화권</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#1f1f1f;
+    --navy:#1e3550;
+    --yellow:#f3c433;
+    --beige:#ddd4b5;
+    --red:#c3362b;
+    --green:#d9ebb8;
+    --link:#1d5fae;
+  }
+  *{box-sizing:border-box}
+  html{font-size:clamp(16px,1.3vw,22px)}
+  body{
+    margin:0;background:#efede6;color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.75;word-break:keep-all;overflow-wrap:break-word;
+  }
+  .page{max-width:1120px;margin:0 auto;background:#fff;padding:2.2rem 2.4rem 4rem;min-height:100vh}
+
+  /* 단원 머리 */
+  .unit{display:flex;align-items:center;gap:1rem;padding-bottom:.7rem;border-bottom:3px solid var(--navy);margin-bottom:.4rem}
+  .unit .no{background:var(--navy);color:var(--yellow);font-weight:900;font-size:2.3rem;line-height:1;padding:.45rem 1rem;border-radius:1rem;letter-spacing:-.02em}
+  .unit h1{margin:0;font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+  .src{font-size:.8rem;color:#777;text-align:right;margin:0 0 1.4rem}
+
+  /* 핵심 개념 */
+  .concept{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;background:var(--green);border-radius:.7rem;padding:.55rem 1.1rem;margin:.4rem 0 1.2rem;font-size:.95rem}
+  .concept b{color:#2f5a12;margin-right:.2rem}
+  .concept span::before{content:"□ ";color:#555}
+
+  /* 대단원 소제목 */
+  h2{display:flex;align-items:center;gap:.5rem;font-size:1.45rem;font-weight:800;margin:2rem 0 .8rem}
+  h2 .sq{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;background:var(--navy);color:#fff;border-radius:.3rem;font-size:1rem}
+  h3{font-size:1.2rem;font-weight:800;margin:1.6rem 0 .6rem}
+
+  .item{display:flex;gap:.45rem;margin:.55rem 0}
+  .item>.n{flex:none}
+  .item>.b{flex:1}
+  .sub{margin-left:1.6rem}
+  .lbl{font-weight:700}
+
+  .note{color:var(--red);font-size:.85rem;line-height:1.5;margin:.15rem 0 .1rem 0;padding-left:.9rem;position:relative}
+  .note::before{content:"";position:absolute;left:0;top:.15rem;width:.5rem;height:.65rem;border-left:1.5px solid var(--red);border-bottom:1.5px solid var(--red)}
+
+  .jaryo{display:inline-block;background:var(--navy);color:#fff;font-size:.7rem;font-weight:700;padding:.05rem .45rem;border-radius:.3rem;vertical-align:.15em;margin-left:.3rem}
+
+  /* 표 */
+  table{width:100%;border-collapse:collapse;border-top:2px solid #333;border-bottom:2px solid #333;margin:.5rem 0 1rem}
+  th{background:var(--beige);width:21%;font-weight:600;text-align:center;padding:.7rem .6rem;border-bottom:1px solid #777;border-right:1px solid #777;line-height:1.5}
+  td{padding:.6rem 1rem;border-bottom:1px solid #777}
+  tr:last-child th,tr:last-child td{border-bottom:none}
+  td ul{margin:0;padding:0;list-style:none}
+  td li{position:relative;padding-left:.9rem;margin:.2rem 0}
+  td li::before{content:"•";position:absolute;left:0}
+
+  /* 용어 버튼 */
+  .term{
+    font:inherit;color:var(--link);background:none;border:none;padding:0;margin:0;cursor:pointer;
+    font-weight:700;border-bottom:2px dotted var(--link);line-height:inherit;
+  }
+  .term:hover,.term:focus-visible{background:#e6f0fb;outline:none}
+  th .term{color:#123f75}
+
+  /* 아래에서 올라오는 창 */
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s}
+  .sheet{
+    position:fixed;left:50%;bottom:0;width:min(760px,100%);
+    transform:translate(-50%,105%);visibility:hidden;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;
+    background:#fff;border-radius:1.3rem 1.3rem 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);
+    padding:1rem 1.8rem 2.2rem;max-height:75vh;overflow:auto;
+  }
+  .sheet .grab{width:3rem;height:.3rem;background:#ccc;border-radius:1rem;margin:0 auto 1rem}
+  .sheet .tag{display:inline-block;font-size:.75rem;font-weight:700;color:#2f5a12;background:var(--green);border-radius:.3rem;padding:.05rem .5rem}
+  .sheet h4{margin:.5rem 0 .6rem;font-size:1.5rem;font-weight:800}
+  .sheet h4 small{font-size:.9rem;font-weight:500;color:#666;margin-left:.3rem}
+  .sheet p{margin:0;font-size:1.1rem;line-height:1.8}
+  .sheet .x{position:absolute;top:.9rem;right:1rem;width:2.4rem;height:2.4rem;border:none;background:#f1f1f1;border-radius:50%;font-size:1.1rem;cursor:pointer}
+  body.open .backdrop{opacity:1;pointer-events:auto}
+  body.open .sheet{transform:translate(-50%,0);visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+
+  @media (max-width:640px){
+    .page{padding:1.4rem 1rem 3rem}
+    th{width:28%}
+    td{padding:.5rem .6rem}
+    .sub{margin-left:.8rem}
+  }
+
+  .dash{padding-left:.6rem;margin:.05rem 0}
+  .note.top{margin:-.3rem 0 .3rem;font-size:.85rem}
+  h2 .jaryo{font-size:.55em}
+
+  /* 시트 공통 */
+  .sheet h4 small{font-size:.9rem;font-weight:500;color:#666;margin-left:.3rem}
+  .flags{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:.4rem 0 1rem}
+  .flags figure{margin:0;text-align:center}
+  .flag{width:100%;height:auto;border:1px solid #ccc;display:block}
+  .flags figcaption{font-size:.85rem;margin-top:.25rem}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem;margin-top:.6rem}
+  .opt{font:inherit;font-weight:700;font-size:1.1rem;border:2px solid #d5d0c0;background:#fbfaf5;border-radius:.7rem;padding:.7rem;cursor:pointer}
+  .opt.on{border-color:#2d6cc0;background:#e8f0fb;color:#2d6cc0}
+
+  /* 활동 */
+  .act{margin:1.8rem 0 .5rem;border:2.5px solid var(--navy);border-radius:1rem;padding:1.1rem 1.4rem 1.2rem;background:#fbfaf6}
+  .act-head{display:flex;align-items:center;gap:.6rem}
+  .act-head h3{margin:0}
+  .act-tag{background:var(--yellow);color:var(--navy);font-weight:900;border-radius:.4rem;padding:.1rem .6rem;font-size:.9rem}
+  .act-guide{margin:.5rem 0 1rem;font-size:.95rem;color:#444}
+  .chart{position:relative;padding-bottom:1.6rem}
+  .brow{display:grid;grid-template-columns:8.5rem 1fr;align-items:center;gap:.7rem;margin:.45rem 0}
+  .blab{text-align:right}
+  .btrack{position:relative;height:2.3rem;display:flex;align-items:center;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/3.5 - 1px),#e3dfd2 calc(100%/3.5 - 1px),#e3dfd2 calc(100%/3.5))}
+  .bfill{height:100%;background:var(--navy);border-radius:0 .35rem .35rem 0;transition:width .4s}
+  .bfill.etc{background:#9aa3ad}
+  .bval{margin-left:.5rem;font-weight:800;font-size:1.05rem;white-space:nowrap}
+  .baxis{position:relative;margin-left:9.2rem;height:1.2rem;font-size:.75rem;color:#777}
+  .baxis span{position:absolute;transform:translateX(-50%)}
+  .chart-src{text-align:right;font-size:.75rem;color:#777;margin:-.6rem 0 1rem}
+  .slot{font:inherit;font-weight:700;min-width:6.5rem;display:inline-block;text-align:center;border:none;border-bottom:2.5px solid var(--navy);background:#fff6d6;border-radius:.35rem .35rem 0 0;padding:.15rem .6rem;cursor:pointer;color:var(--navy);line-height:1.5}
+  .slot.filled{background:#e8f0fb;color:#2d6cc0;border-color:#2d6cc0}
+  .slot.fixed{background:none;border:none;cursor:default;color:#555}
+  .slot.ok{background:#e3f4e1;color:#2e8b3e;border-color:#2e8b3e}
+  .slot.bad{background:#fde4e1;color:#d23a2f;border-color:#d23a2f;text-decoration:line-through}
+  .fix{color:#2e8b3e;font-weight:800;margin-left:.3rem;font-size:.9rem}
+  .fix::before{content:"→ "}
+  .qs{margin:0;padding-left:1.4rem;line-height:2.4}
+  .qs li{margin:.2rem 0}
+  .act-bar{display:flex;align-items:center;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:700;border:none;border-radius:.6rem;padding:.55rem 1.1rem;cursor:pointer;background:#e9e6dc;color:#333}
+  .btn.main{background:var(--navy);color:#fff}
+  .btn[disabled]{opacity:.4;cursor:default}
+  .score{margin-left:auto;font-weight:800;font-size:1.1rem}
+  .score .n{color:#2e8b3e}
+  @media (max-width:640px){
+    .brow{grid-template-columns:6.8rem 1fr}
+    .baxis{margin-left:7.5rem}
+    .slot{min-width:5.5rem}
+    .act{padding:1rem .8rem}
+    .flags{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="unit">
+    <span class="no">01</span>
+    <h1>세계의 다양한 문화권</h1>
+  </div>
+  <p class="src">EBS 개념완성 통합사회1 · Ⅳ. 문화와 다양성</p>
+
+  <div class="concept"><b>핵심 개념</b><span>문화</span><span>문화권</span><span>자연환경</span><span>인문환경</span></div>
+
+  <!-- ===================== 1 ===================== -->
+  <h2><span class="sq">1</span>문화권 형성에 영향을 주는 요인</h2>
+
+  <h3>1. 문화</h3>
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">의미:</span> 인간이 환경과 상호 작용하는 과정에서 만들어졌으며, 사회 구성원들과 공유하고 있는 사회 전반의 생활양식</div></div>
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">구성:</span> 유형적 요소(의복, 음식, 가옥 등), 무형적 요소(언어, 종교 등)</div></div>
+
+  <h3>2. 문화권</h3>
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">의미:</span> 문화적 특성이 비교적 넓은 지표 공간에 걸쳐 유사하게 나타나는 범위</div></div>
+  <div class="item"><span class="n">(2)</span><div class="b"><span class="lbl">특징</span></div></div>
+  <div class="sub">
+    <div class="item"><span class="n">①</span><div class="b">동일한 문화권 내에서는 비슷한 생활양식과 <button class="term" data-t="landscape">문화 경관</button>이 나타남</div></div>
+    <div class="item"><span class="n">②</span><div class="b">기후, 지형과 같은 자연환경과 종교, 산업과 같은 인문환경의 영향을 받아 형성</div></div>
+    <div class="item"><span class="n">③</span><div class="b">두 지역의 특성이 함께 나타나는 지리적 범위인 점이 지대가 존재</div></div>
+  </div>
+
+  <h3>3. 문화권 형성에 영향을 주는 자연환경<span class="jaryo">자료 ①</span></h3>
+  <div class="item"><span class="n">(1)</span><div class="b"><span class="lbl">자연환경:</span> 기후, 지형 등은 의복, 음식, 주거 형태 등에 영향을 줌</div></div>
+  <table>
+    <tr>
+      <th>가옥</th>
+      <td><ul>
+        <li><button class="term" data-t="house">전통 가옥의 재료</button>는 주변에서 쉽게 구할 수 있는 것을 사용</li>
+        <li>기후에 따라 재료가 달라짐
+          <div class="dash">– 건조 기후 지역 → 흙</div>
+          <div class="dash">– 냉대 기후 지역 → 통나무</div>
+          <div class="dash">– 산지 지역 → 돌</div></li>
+        <li>기후에 따라 구조가 달라짐
+          <div class="dash">– 덥고 습한 지역 → 바람이 잘 통하는 개방적 구조 및 고상 가옥</div>
+          <div class="dash">– 비나 눈이 많이 내리는 지역 → 지붕의 경사가 급함</div></li>
+      </ul></td>
+    </tr>
+    <tr>
+      <th>의복</th>
+      <td><ul>
+        <li>열대 기후 → 통풍이 잘되는 가벼운 옷차림</li>
+        <li>건조 기후 → 얇은 천으로 온몸을 감싸는 옷</li>
+        <li>한대 기후 → 동물의 가죽이나 털로 만든 두꺼운 옷</li>
+      </ul></td>
+    </tr>
+    <tr>
+      <th>음식</th>
+      <td><ul>
+        <li>고온 다습한 아시아 계절풍 기후 지역 → 쌀을 주식으로 하는 음식 문화</li>
+        <li>건조 기후 지역과 유럽 → 밀과 고기를 이용한 음식 문화</li>
+        <li>남아메리카의 고산 지역 → 감자와 옥수수를 이용한 음식 문화</li>
+      </ul></td>
+    </tr>
+  </table>
+
+  <h3>4. 문화권 형성에 영향을 주는 인문환경<span class="jaryo">자료 ②</span></h3>
+  <table>
+    <tr>
+      <th>종교</th>
+      <td><ul>
+        <li>불교: 절, 불상, 탑</li>
+        <li><button class="term" data-t="islamflag">이슬람교</button>: 돼지고기 금기, <button class="term" data-t="halal">할랄</button> 산업 발달, 모스크</li>
+        <li><button class="term" data-t="christ">크리스트교</button>: 십자가, 성당, 교회</li>
+        <li>힌두교: 쇠고기 금기, 갠지스강의 목욕 의식</li>
+      </ul></td>
+    </tr>
+    <tr>
+      <th>산업</th>
+      <td><ul>
+        <li>산업은 주민들의 경제활동에 영향을 끼쳐 문화권 형성에 중요하게 작용</li>
+        <li>전통 산업에 따라 농경 문화권, 유목 문화권 등이 형성</li>
+      </ul></td>
+    </tr>
+  </table>
+
+  <!-- ===== 활동: 종교별 신자 비율 ===== -->
+  <section class="act" id="act">
+    <div class="act-head">
+      <span class="act-tag">활동</span>
+      <h3>세계의 종교별 신자 비율 채우기</h3>
+    </div>
+    <p class="act-guide">막대 왼쪽의 <b>빈칸</b>을 눌러 알맞은 종교를 고르고, 아래 문장의 빈칸도 채운 뒤 <b>채점하기</b>를 누르세요.</p>
+
+    <div class="chart" id="chart"></div>
+    <p class="chart-src">(Pew Research Center, 2020)</p>
+
+    <ol class="qs" id="qs"></ol>
+
+    <div class="act-bar">
+      <button class="btn main" id="gradeBtn">채점하기</button>
+      <button class="btn" id="resetBtn">다시 하기</button>
+      <span class="score" id="score"></span>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <h2><span class="sq">2</span>다양한 문화권의 특징과 삶의 방식<span class="jaryo">자료 ③</span><span class="jaryo">자료 ④</span></h2>
+  <div class="concept"><b>핵심 개념</b><span>동양 문화권</span><span>유럽 문화권</span><span>아메리카 문화권</span><span>건조 문화권</span><span>아프리카 문화권</span><span>오세아니아 문화권</span><span>북극 문화권</span></div>
+
+  <h3>1. 동양 문화권</h3>
+  <div class="note top">벼농사가 발달하였다.</div>
+  <table>
+    <tr><th>동아시아</th><td>유교와 불교 문화, <button class="term" data-t="chopsticks">젓가락</button>과 한자 사용</td></tr>
+    <tr><th>동남아시아</th><td><ul>
+      <li>불교, 이슬람교, 크리스트교 등 종교가 다양함</li>
+      <li>플랜테이션 농업 발달</li>
+    </ul></td></tr>
+    <tr><th>남부 아시아</th><td>민족, 언어가 다양하며, 힌두교를 중심으로 이슬람교와 불교 등이 다양하게 섞여 있음</td></tr>
+  </table>
+
+  <h3>2. 유럽 문화권</h3>
+  <div class="note top">크리스트교 중심의 생활 방식이 발달하였다.</div>
+  <table>
+    <tr><th>북서 유럽</th><td><ul>
+      <li>게르만족과 개신교의 비율이 높으며, 산업 혁명의 발상지임</li>
+      <li>편서풍의 영향으로 연중 습윤하며, 혼합 농업과 낙농업 발달</li>
+    </ul></td></tr>
+    <tr><th>남부 유럽</th><td><ul>
+      <li>라틴족과 가톨릭교의 비율이 높으며, 관광 산업 발달</li>
+      <li>여름철 고온 건조한 기후를 바탕으로 수목 농업 발달</li>
+    </ul></td></tr>
+    <tr><th>동부 유럽</th><td>슬라브족과 동방 정교가 우세</td></tr>
+  </table>
+
+  <h3>3. 아메리카 문화권</h3>
+  <table>
+    <tr><th>앵글로<br>아메리카</th><td><ul>
+      <li>북서 유럽의 식민 지배를 받은 미국과 캐나다 → 주로 개신교와 영어</li>
+      <li>세계 경제의 중심지 역할</li>
+    </ul></td></tr>
+    <tr><th>라틴<br>아메리카</th><td><ul>
+      <li>남부 유럽의 식민 지배 영향 → 가톨릭교, 에스파냐어와 포르투갈어 사용</li>
+      <li>혼혈 인종(민족)이 많으며, 다양한 문화 발달</li>
+    </ul></td></tr>
+  </table>
+
+  <h3>4. 건조 문화권</h3>
+  <table>
+    <tr><th>분포</th><td>주로 건조 기후인 북부 아프리카와 서남아시아, 중앙아시아 일대</td></tr>
+    <tr><th>특징</th><td>대부분 이슬람교를 믿으며, 아랍어 사용, 전통적으로 유목과 오아시스 농업 발달 → 석유 개발과 도시화의 영향으로 정착 생활로 변화
+      <div class="note">아랍어 사용: 이란, 튀르키예, 중앙아시아 지역 등에서는 다른 언어를 사용한다.</div></td></tr>
+  </table>
+
+  <h3>5. 아프리카 문화권</h3>
+  <table>
+    <tr><th>분포</th><td>사하라 사막 남쪽 지역으로 대부분 열대 기후</td></tr>
+    <tr><th>특징</th><td><ul>
+      <li>유럽의 식민 지배로 인한 종족과 국경의 불일치, 정치적 불안정 등으로 분쟁이 많음</li>
+      <li>종교와 언어 등이 매우 복잡, 부족 단위의 토착 문화 존재, 토착 신앙의 비율이 높음, 이동식 화전 농업과 플랜테이션 농업 발달</li>
+    </ul></td></tr>
+  </table>
+
+  <h3>6. 오세아니아 문화권과 북극 문화권</h3>
+  <table>
+    <tr><th>오세아니아<br>문화권</th><td><ul>
+      <li>오스트레일리아, 뉴질랜드, 태평양의 섬 지역으로 관광 산업 발달</li>
+      <li>유럽 문화의 영향으로 영어 사용, 개신교 비율이 높음</li>
+      <li>원주민인 오스트레일리아의 애버리지니와 뉴질랜드의 마오리족의 문화</li>
+    </ul></td></tr>
+    <tr><th>북극<br>문화권</th><td><ul>
+      <li>북극해 연안의 <button class="term" data-t="tundra">툰드라 기후</button> 지역</li>
+      <li>네네츠족, 이누이트, 라프족 등이 순록 유목 및 사냥, 어로 활동 → 최근 현대 문명의 전파로 전통적 생활양식이 사라지고 있음</li>
+    </ul></td></tr>
+  </table>
+
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <button class="x" id="closeBtn" aria-label="닫기">✕</button>
+  <div id="sheetBody"></div>
+</div>
+
+<script>
+/* ---------- 국기 그리기 (초승달과 별) ---------- */
+function star(cx,cy,R,rot){
+  const r=R*0.382, pts=[];
+  for(let i=0;i<10;i++){
+    const a=(rot-90+i*36)*Math.PI/180, rad=i%2?r:R;
+    pts.push((cx+rad*Math.cos(a)).toFixed(2)+','+(cy+rad*Math.sin(a)).toFixed(2));
+  }
+  return '<polygon points="'+pts.join(' ')+'" fill="FILL"/>';
+}
+let mid=0;
+function crescent(cx,cy,R,r,d,fill,rot){
+  const id='cm'+(mid++);
+  return '<g transform="rotate('+rot+' '+cx+' '+cy+')"><mask id="'+id+'"><rect x="0" y="0" width="150" height="100" fill="#fff"/>'
+    +'<circle cx="'+(cx+d)+'" cy="'+cy+'" r="'+r+'" fill="#000"/></mask>'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+fill+'" mask="url(#'+id+')"/></g>';
+}
+function flag(body){ return '<svg viewBox="0 0 150 100" class="flag">'+body+'</svg>'; }
+const FLAGS = [
+  {name:'알제리', svg: flag('<rect width="75" height="100" fill="#006233"/><rect x="75" width="75" height="100" fill="#fff"/>'
+      + crescent(75,50,25,20,6.5,'#d21034',0) + star(88,50,12,-18).replace('FILL','#d21034'))},
+  {name:'튀르키예', svg: flag('<rect width="150" height="100" fill="#e30a17"/>'
+      + crescent(53,50,25,20,6.5,'#fff',0) + star(80,50,12.5,-18).replace('FILL','#fff'))},
+  {name:'파키스탄', svg: flag('<rect width="150" height="100" fill="#01411c"/><rect width="37.5" height="100" fill="#fff"/>'
+      + crescent(93,52,27,23,7,'#fff',-45) + star(106,38,10,-25).replace('FILL','#fff'))},
+  {name:'리비아', svg: flag('<rect width="150" height="25" fill="#e70013"/><rect y="25" width="150" height="50" fill="#000"/><rect y="75" width="150" height="25" fill="#239e46"/>'
+      + crescent(73,50,15,12,4,'#fff',0) + star(84,50,7,-18).replace('FILL','#fff'))}
+];
+
+/* ---------- 용어 풀이 ---------- */
+const GLOSSARY = {
+  landscape: {t:"문화 경관", d:"인간이 환경과 상호 작용하는 과정에서 땅 위에 만들어 놓은 모든 생활 모습을 의미한다."},
+  house:     {t:"전통 가옥의 재료", d:"사막 지역에서는 비가 거의 내리지 않아 나무와 같은 가옥의 재료를 구하기 어려워 주변에서 쉽게 구할 수 있는 흙으로 집을 짓는다. 또한, 높은 산지 지역에서는 주위의 돌을 이용하여 집을 짓는다."},
+  halal:     {t:"할랄", e:"Halal", d:"이슬람 율법에 제시되어 있는 이슬람교도에게 허용되는 것을 말하고, 할랄에서 허용하는 재료와 조리법으로 만든 식품을 할랄 식품이라고 한다."},
+  islamflag: {t:"이슬람교의 영향을 받은 국기", d:"이슬람교의 영향을 강하게 받은 국가의 국기에는 이슬람교의 중요한 상징인 초승달과 별이 표현되어 있다.",
+              html: () => '<div class="flags">'+FLAGS.map(f=>'<figure>'+f.svg+'<figcaption>▲ '+f.name+'</figcaption></figure>').join('')+'</div>'},
+  christ:    {t:"크리스트교", d:"세계에서 신자 수가 가장 많은 종교로 가톨릭교와 개신교, 동방 정교로 구분된다."},
+  chopsticks:{t:"한·중·일의 젓가락", d:"젓가락의 길이와 재료는 각 나라의 음식 문화에 따라 조금씩 다르다. 길이는 중국이 가장 길고, 일본이 가장 짧다. 대한민국은 주로 금속 재질을, 중국과 일본은 주로 나무를 사용한다."},
+  tundra:    {t:"툰드라 기후", d:"한대 기후 중 가장 더운 달의 평균 기온이 10℃ 이하인 기후이다."}
+};
+
+/* ---------- 아래에서 올라오는 창 ---------- */
+const sheetBody=document.getElementById('sheetBody');
+let lastBtn=null;
+function openSheet(html,btn){
+  sheetBody.innerHTML=html; lastBtn=btn||null;
+  document.body.classList.add('open');
+  document.getElementById('closeBtn').focus();
+}
+function closeSheet(){ document.body.classList.remove('open'); if(lastBtn) lastBtn.focus(); }
+document.getElementById('backdrop').addEventListener('click',closeSheet);
+document.getElementById('closeBtn').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+
+document.querySelectorAll('.term').forEach(b=>b.addEventListener('click',()=>{
+  const g=GLOSSARY[b.dataset.t]; if(!g) return;
+  openSheet('<span class="tag">용어 풀이</span><h4>'+g.t+(g.e?'<small>('+g.e+')</small>':'')+'</h4>'
+    +(g.html?g.html():'')+'<p>'+g.d+'</p>', b);
+}));
+
+/* ---------- 활동: 종교별 신자 비율 ---------- */
+const REL = ['크리스트교','이슬람교','힌두교','불교','기타'];
+const BARS = [
+  {ans:'크리스트교', v:31.1},
+  {ans:'이슬람교',   v:24.9},
+  {ans:'힌두교',     v:15.2},
+  {ans:'불교',       v:6.6},
+  {ans:'기타',       v:22.2, fixed:true}
+];
+const QS = [
+  {pre:'세계에서 신자 수가 가장 많은 종교는 ', post:'로, 가톨릭교·개신교·동방 정교로 구분된다.', opts:REL.slice(0,4), ans:'크리스트교'},
+  {pre:'신자 수가 두 번째로 많은 ', post:'는 돼지고기를 금기시하며, 할랄 산업이 발달하였다.', opts:REL.slice(0,4), ans:'이슬람교'},
+  {pre:'', post:'는 쇠고기를 금기시하며, 갠지스강에서 목욕 의식을 치른다.', opts:REL.slice(0,4), ans:'힌두교'},
+  {pre:'네 종교 가운데 신자 비율이 가장 낮은 ', post:'와 관련된 문화 경관으로는 절, 불상, 탑이 있다.', opts:REL.slice(0,4), ans:'불교'},
+  {pre:'크리스트교와 이슬람교의 신자 비율을 합하면 세계 인구의 약 ', post:'에 이른다.', opts:['36%','46%','56%','66%'], ans:'56%'}
+];
+const st = {bars:{}, qs:{}, graded:false};
+const MAXV = 35;
+
+function slot(kind,i,val,ans){
+  let cls='slot'+(val?' filled':'');
+  let mark='';
+  if(st.graded){ const ok=val===ans; cls+=ok?' ok':' bad'; if(!ok) mark='<span class="fix">'+ans+'</span>'; }
+  return '<button type="button" class="'+cls+'" data-k="'+kind+'" data-i="'+i+'">'+(val||'&nbsp;')+'</button>'+mark;
+}
+
+function renderAct(){
+  const ch=document.getElementById('chart');
+  ch.innerHTML=BARS.map((b,i)=>{
+    const lab = b.fixed ? '<span class="slot fixed">기타</span>' : slot('bar',i,st.bars[i],b.ans);
+    return '<div class="brow"><div class="blab">'+lab+'</div>'
+      +'<div class="btrack"><div class="bfill'+(b.fixed?' etc':'')+'" style="width:'+(b.v/MAXV*100)+'%"></div>'
+      +'<span class="bval">'+b.v.toFixed(1)+'%</span></div></div>';
+  }).join('')
+  + '<div class="baxis">'+[0,10,20,30].map(t=>'<span style="left:'+(t/MAXV*100)+'%">'+t+'</span>').join('')+'</div>';
+  document.getElementById('qs').innerHTML=QS.map((q,i)=>'<li>'+q.pre+slot('q',i,st.qs[i],q.ans)+q.post+'</li>').join('');
+  document.querySelectorAll('#act .slot[data-k]').forEach(b=>b.addEventListener('click',()=>pick(b)));
+  const total=BARS.filter(b=>!b.fixed).length+QS.length;
+  if(st.graded){
+    const n=BARS.filter((b,i)=>!b.fixed&&st.bars[i]===b.ans).length+QS.filter((q,i)=>st.qs[i]===q.ans).length;
+    document.getElementById('score').innerHTML='<span class="n">'+n+'</span> / '+total+' 정답';
+  } else {
+    const f=Object.values(st.bars).filter(Boolean).length+Object.values(st.qs).filter(Boolean).length;
+    document.getElementById('score').textContent=f+' / '+total+' 완료';
+  }
+  document.getElementById('gradeBtn').disabled=st.graded;
+}
+
+function pick(btn){
+  if(st.graded) return;
+  const k=btn.dataset.k, i=+btn.dataset.i;
+  const opts = k==='bar' ? REL.slice(0,4) : QS[i].opts;
+  const cur = k==='bar' ? st.bars[i] : st.qs[i];
+  const title = k==='bar' ? '이 막대에 들어갈 종교는?' : '빈칸에 들어갈 말은?';
+  openSheet('<h4>'+title+'</h4><div class="opts">'+opts.map(o=>'<button type="button" class="opt'+(o===cur?' on':'')+'" data-v="'+o+'">'+o+'</button>').join('')+'</div>', btn);
+  sheetBody.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+    if(k==='bar') st.bars[i]=o.dataset.v; else st.qs[i]=o.dataset.v;
+    lastBtn=null; closeSheet(); renderAct();
+  }));
+}
+document.getElementById('gradeBtn').addEventListener('click',()=>{ st.graded=true; renderAct(); });
+document.getElementById('resetBtn').addEventListener('click',()=>{ st.bars={}; st.qs={}; st.graded=false; renderAct(); });
+renderAct();
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교육의 이해 과제 — 내 분야에서 가르친다면</title>
+<meta name="claude:search" content="고등학교 교육의 이해 과목 가정 과제 작성 양식. 학생이 배움 경험 회고, 진로 분야 속 가르침 조사, 10분 미니수업 설계, 가족 대상 시연과 피드백, 성찰을 5단계로 입력한다. 사범대 지망과 일반 지망에 따라 질문이 바뀌고 자동 저장, PDF 인쇄, 전체 복사 기능이 있다. 학습지, 워크시트, 수업 지도안 양식.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141b);--ink:light-dark(#1b1f2a,#e8eaf0);--mute:light-dark(#5b6275,#a3a9b9);--main:light-dark(#2b3a8c,#8e9cff);--band:#2b3a8c;--acc:light-dark(#e4572e,#ff7d58);--soft:light-dark(#eef1fb,#1c2133);--line:light-dark(#d6dae6,#343b50);--tip:light-dark(#fff5d1,#3a3322);--field:light-dark(#ffffff,#171a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.2;margin:0}[hidden]{display:none!important}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+button,input,textarea{font:inherit;color:inherit}
+textarea,input[type=text],input[type=number]{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);resize:none;line-height:1.6}
+textarea:focus,input:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 20%,transparent)}
+button:focus-visible,label:focus-within{outline-offset:2px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body:not([data-track]) .edu,body:not([data-track]) .gen,body[data-track=edu] .gen,body[data-track=gen] .edu{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:34px 0 30px}
+header .tag{display:inline-block;background:#fff;color:var(--band);font-weight:700;font-size:14px;padding:3px 12px;border-radius:99px}
+header h1{font-size:clamp(30px,6vw,46px);font-weight:900;margin:14px 0 8px;line-height:1.1}
+header p{margin:0;opacity:.9;max-width:640px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:22px}
+.info label{display:block;font-size:14px;font-weight:500}
+.info input{margin-top:4px;border-color:transparent;background:#fff;color:#1b1f2a}
+.track{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.track label{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 16px;cursor:pointer}
+.track input{margin-top:5px;width:20px;height:20px;accent-color:#ffb199;flex:none}
+.track b{display:block;font-size:17px}
+.track span{font-size:14px;opacity:.85}
+.track label:has(input:checked){background:#fff;color:#1b1f2a;border-color:#fff}
+.pick{margin-top:14px;font-size:14px;background:var(--acc);display:inline-block;padding:4px 12px;border-radius:8px}
+body[data-track] .pick{display:none}
+</style>
+<header>
+ <div class="wrap">
+  <span class="tag">교육의 이해 · 가정 과제</span>
+  <h1>내 분야에서 가르친다면</h1>
+  <p>모든 직업에는 누군가를 가르치는 순간이 있습니다. 내 배움을 돌아보고, 진로 분야에서 가르치는 장면을 찾아 10분짜리 수업을 설계한 뒤, 가족이나 친구에게 실제로 가르쳐 보세요.</p>
+  <div class="info">
+   <label>학번<input type="text" data-k="sid" inputmode="numeric" placeholder="예: 20701"></label>
+   <label>이름<input type="text" data-k="name"></label>
+   <label>희망 진로(구체적으로)<input type="text" data-k="career" placeholder="예: 중학교 수학 교사, 간호사"></label>
+  </div>
+  <div class="track" role="radiogroup" aria-label="진로 계열">
+   <label><input type="radio" name="track" value="edu"><div><b>사범대·교육계열 지망</b><span>교사, 유아·특수교육, 교육행정 등</span></div></label>
+   <label><input type="radio" name="track" value="gen"><div><b>그 외 계열 지망</b><span>의료, 공학, 경영, 예체능, 공무원 등</span></div></label>
+  </div>
+  <div class="pick">먼저 계열을 선택해야 단계별 질문이 나와요.</div>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:7px 12px;border-radius:99px;background:var(--soft)}
+nav a b{color:var(--main);margin-right:4px}
+nav a.done{background:var(--main);color:#fff}nav a.done b{color:#fff}
+.guide{margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.guide div{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+.guide b{display:block;color:var(--main);font-size:15px}
+</style>
+<nav><div class="wrap" id="nav"></div></nav>
+
+<div class="wrap guide">
+ <div><b>걸리는 시간</b>약 2~3시간. 4단계(실제로 가르쳐 보기)는 꼭 다른 사람과 함께 해야 해요.</div>
+ <div><b>저장</b>입력한 내용은 이 기기 브라우저에 자동 저장돼요. 다른 기기에서는 이어서 쓸 수 없어요.</div>
+ <div><b>제출</b>다 쓰면 아래 [PDF로 저장] 또는 [전체 복사]를 눌러 선생님이 안내한 곳에 제출하세요.</div>
+</div>
+
+<style>
+.step{padding:40px 0 10px}
+.hd{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.num{flex:none;width:52px;height:52px;border-radius:14px;background:var(--main);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}
+.hd h2{font-size:clamp(22px,4vw,28px);font-weight:900}
+.hd p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.f{display:block;margin:0 0 18px}
+.q{display:block;font-weight:700;margin-bottom:2px}
+.f small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 4px;margin:0 0 18px}
+.box>h3{font-size:17px;margin-bottom:12px;color:var(--main)}
+.edu.box,.gen.box{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);padding:1px 8px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+details{background:var(--tip);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:15px}
+summary{cursor:pointer;font-weight:700}
+details ul{margin:8px 0 2px;padding-left:20px}details li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;cursor:pointer;font-size:15px}
+.chips input{width:18px;height:18px;accent-color:var(--main)}
+.chips label:has(input:checked){border-color:var(--main);background:var(--soft);font-weight:700}
+</style>
+
+<main class="wrap">
+
+<!-- 1단계 -->
+<section class="step" id="s1" data-t="나의 배움 돌아보기">
+ <div class="hd"><div class="num">1</div><div><h2>나를 가르친 순간 돌아보기</h2><p>좋은 가르침이 무엇인지 내 경험에서 먼저 찾아봅니다.</p></div></div>
+ <label class="f"><span class="q">기억에 남는 배움 경험 한 가지</span><small>누가, 무엇을, 어떻게 가르쳐 주었나요? 학교 수업, 학원, 운동, 악기, 게임, 아르바이트 모두 좋아요.</small><textarea data-k="s1_exp" rows="3"></textarea></label>
+ <label class="f"><span class="q">그 배움이 잘 된 이유</span><small>가르친 사람의 말, 방법, 분위기 중 무엇이 효과가 있었는지 구체적으로 써 보세요.</small><textarea data-k="s1_why" rows="3"></textarea></label>
+ <details><summary>학습이론 세 가지 간단 정리</summary><ul>
+  <li><b>행동주의</b>: 반복 연습, 즉각적인 피드백과 보상으로 행동을 익혀요. 예) 단어 시험 반복, 줄넘기 연습</li>
+  <li><b>인지주의</b>: 새 내용을 이미 아는 것과 연결해 머릿속에 정리해요. 예) 비유로 설명, 마인드맵, 개념 구조도</li>
+  <li><b>구성주의</b>: 직접 탐구하고 다른 사람과 이야기하며 스스로 의미를 만들어요. 예) 프로젝트, 토론, 실험</li>
+ </ul></details>
+ <div class="f" data-q="내 배움 경험과 가장 가까운 학습이론"><span class="q">내 배움 경험과 가장 가까운 학습이론</span>
+  <div class="chips">
+   <label><input type="radio" name="s1_theory" value="행동주의">행동주의</label>
+   <label><input type="radio" name="s1_theory" value="인지주의">인지주의</label>
+   <label><input type="radio" name="s1_theory" value="구성주의">구성주의</label>
+   <label><input type="radio" name="s1_theory" value="두 가지 이상 섞임">두 가지 이상 섞임</label>
+  </div></div>
+ <label class="f"><span class="q">그렇게 생각한 근거</span><textarea data-k="s1_reason" rows="2"></textarea></label>
+ <label class="f edu"><span class="q">반대로, 잘 배우지 못했던 수업은 무엇이 문제였을까요?<span class="badge">사범대</span></span><small>교사가 되면 피하고 싶은 점으로 연결해 보세요.</small><textarea data-k="s1_bad" rows="3"></textarea></label>
+</section>
+
+<!-- 2단계 -->
+<section class="step" id="s2" data-t="내 분야 속 가르침 찾기">
+ <div class="hd"><div class="num">2</div><div><h2>내 분야 속 가르침 찾기</h2><p>내가 설계할 수업의 주제와 배우는 사람을 정합니다.</p></div></div>
+
+ <div class="box edu"><h3>희망 교과의 성취기준 고르기<span class="badge">사범대</span></h3>
+  <div class="grid2">
+   <label class="f"><span class="q">희망 교과·학교급</span><input type="text" data-k="s2e_subj" placeholder="예: 중학교 과학"></label>
+   <label class="f"><span class="q">성취기준 코드</span><small>교과서 앞부분이나 검색으로 찾아요.</small><input type="text" data-k="s2e_code" placeholder="예: [9과05-01]"></label>
+  </div>
+  <label class="f"><span class="q">성취기준 내용</span><textarea data-k="s2e_std" rows="2"></textarea></label>
+  <label class="f"><span class="q">이 성취기준을 고른 이유</span><small>학생들이 어려워하는 부분인지, 내가 잘 가르칠 수 있는 부분인지 써 보세요.</small><textarea data-k="s2e_why" rows="3"></textarea></label>
+  <label class="f"><span class="q">이 내용을 배우는 학생들이 흔히 하는 오해(오개념)</span><textarea data-k="s2e_mis" rows="2"></textarea></label>
+ </div>
+
+ <div class="box gen"><h3>내 진로 분야에서 누가 누구를 가르칠까?<span class="badge">일반</span></h3>
+  <details><summary>예시 보기</summary><ul>
+   <li>간호사 → 퇴원하는 당뇨 환자 → 인슐린 자가 주사법</li>
+   <li>소프트웨어 개발자 → 신입 사원 → 회사 코드 작성 규칙</li>
+   <li>호텔리어 → 아르바이트생 → 체크인 응대 순서</li>
+   <li>소방관 → 초등학생 → 화재 시 대피 요령</li>
+  </ul></details>
+  <div class="grid3">
+   <label class="f"><span class="q">가르치는 사람</span><input type="text" data-k="s2g_who"></label>
+   <label class="f"><span class="q">배우는 사람</span><input type="text" data-k="s2g_whom"></label>
+   <label class="f"><span class="q">가르치는 내용</span><input type="text" data-k="s2g_what"></label>
+  </div>
+  <label class="f"><span class="q">이 직업에서 이런 교육이 왜 중요한가요?</span><small>제대로 못 가르치면 어떤 문제가 생길지 생각해 보세요.</small><textarea data-k="s2g_imp" rows="3"></textarea></label>
+  <label class="f"><span class="q">조사 방법과 출처</span><small>직업인 인터뷰, 영상, 기사, 직업 정보 사이트(커리어넷, 워크넷 등) 중 하나 이상</small><textarea data-k="s2g_src" rows="2"></textarea></label>
+  <label class="f"><span class="q">(선택) 직업인에게 물어본 질문과 답</span><small>주변 어른이나 그 직업을 가진 사람에게 "일하면서 누군가를 가르친 적이 있나요?"라고 물어보세요.</small><textarea data-k="s2g_int" rows="3"></textarea></label>
+ </div>
+
+ <div class="box"><h3>배우는 사람 분석</h3>
+  <div class="grid2">
+   <label class="f"><span class="q">나이·상황</span><textarea data-k="s2_age" rows="2"></textarea></label>
+   <label class="f"><span class="q">이미 알고 있는 것</span><textarea data-k="s2_know" rows="2"></textarea></label>
+   <label class="f"><span class="q">배우고 싶은 마음(동기)은 어느 정도일까?</span><textarea data-k="s2_mot" rows="2"></textarea></label>
+   <label class="f"><span class="q">가장 어려워할 부분</span><textarea data-k="s2_hard" rows="2"></textarea></label>
+  </div>
+ </div>
+</section>
+
+<!-- 3단계 -->
+<style>
+.phase{border:1.5px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden}
+.phase .ph{display:flex;align-items:center;gap:12px;background:var(--soft);padding:10px 16px}
+.phase .ph b{font-size:17px;color:var(--main)}
+.phase .ph label{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:15px}
+.phase .ph input{width:76px;text-align:center;padding:6px}
+.phase .in{padding:14px 16px 0}
+.total{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-weight:700}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--main);transition:width .3s}
+.total.over .bar i{background:var(--acc)}
+</style>
+<section class="step" id="s3" data-t="10분 미니수업 설계">
+ <div class="hd"><div class="num">3</div><div><h2>10분 미니수업 설계</h2><p>2단계에서 정한 주제로 실제 진행할 수업을 짭니다.</p></div></div>
+ <label class="f"><span class="q">수업 제목</span><input type="text" data-k="s3_title"></label>
+ <label class="f"><span class="q">학습 목표</span><small>"~할 수 있다"로 끝나게, 수업이 끝난 뒤 확인할 수 있는 행동으로 써요.</small><textarea data-k="s3_goal" rows="2"></textarea></label>
+ <details class="edu"><summary>학습 목표 예시 (사범대)</summary><ul><li>× 광합성을 이해한다 → ○ 광합성에 필요한 물질 세 가지를 말할 수 있다.</li><li>× 기후 변화를 안다 → ○ 기후 변화의 원인을 자연적·인위적 원인으로 나누어 설명할 수 있다.</li></ul></details>
+ <details class="gen"><summary>학습 목표 예시 (일반)</summary><ul><li>환자는 인슐린 주사 순서 5단계를 보지 않고 직접 해 볼 수 있다.</li><li>신입 사원은 코드 작성 규칙에 맞지 않는 부분 세 곳을 찾을 수 있다.</li></ul></details>
+
+ <div class="f" data-q="사용할 교수법"><span class="q">사용할 교수법 (여러 개 선택 가능)</span>
+  <div class="chips" id="methods"></div></div>
+ <label class="f"><span class="q">이 교수법을 고른 이유</span><small>1단계의 학습이론이나 2단계의 학습자 분석과 연결해서 써 보세요.</small><textarea data-k="s3_mwhy" rows="3"></textarea></label>
+
+ <h3 style="font-size:18px;margin:6px 0 12px">수업 흐름</h3>
+ <div id="phases"></div>
+ <div class="total" id="total"><span>합계</span><div class="bar"><i></i></div><span id="totalTxt">0분 / 10분</span></div>
+
+ <div class="box"><h3>배웠는지 확인하는 방법</h3>
+  <label class="f"><span class="q">마지막에 던질 확인 질문(또는 실습 과제) 1~2개</span><textarea data-k="s3_chk" rows="2"></textarea></label>
+  <label class="f"><span class="q">정답 또는 잘 배웠다고 판단할 기준</span><textarea data-k="s3_crit" rows="2"></textarea></label>
+ </div>
+
+ <div class="box edu"><h3>모든 학생을 챙기는 설계<span class="badge">사범대</span></h3>
+  <label class="f"><span class="q">어려워하는 학생을 위한 도움</span><textarea data-k="s3e_low" rows="2"></textarea></label>
+  <label class="f"><span class="q">먼저 끝낸 학생을 위한 심화 활동</span><textarea data-k="s3e_high" rows="2"></textarea></label>
+  <label class="f"><span class="q">2단계에서 쓴 오개념을 수업 중 어떻게 바로잡을까?</span><textarea data-k="s3e_mis" rows="2"></textarea></label>
+ </div>
+ <div class="box gen"><h3>현장 상황 대비<span class="badge">일반</span></h3>
+  <label class="f"><span class="q">배우는 사람이 할 것 같은 질문과 내 대답</span><textarea data-k="s3g_qa" rows="3"></textarea></label>
+  <label class="f"><span class="q">전문 용어를 쉬운 말로 바꾼다면</span><small>예) 저혈당 → 혈액 속 당이 너무 적어 어지럽고 식은땀이 나는 상태</small><textarea data-k="s3g_word" rows="2"></textarea></label>
+ </div>
+</section>
+
+<!-- 4단계 -->
+<style>
+.rate{border:1.5px solid var(--line);border-radius:16px;padding:6px 16px;margin:0 0 18px}
+.rr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rr:last-child{border:0}
+.rr .q{flex:1 1 220px;font-weight:500;margin:0}
+.dots{display:flex;gap:6px}
+.dots label{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:700}
+.dots input{position:absolute;opacity:0;pointer-events:none}
+.dots label:has(input:checked){background:var(--main);border-color:var(--main);color:#fff}
+.dots label:has(input:focus-visible){outline:3px solid var(--acc)}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px 0;margin:0 0 14px}
+</style>
+<section class="step" id="s4" data-t="실제로 가르쳐 보기">
+ <div class="hd"><div class="num">4</div><div><h2>실제로 가르쳐 보기</h2><p>가족이나 친구 한 명에게 3단계 수업을 직접 진행합니다.</p></div></div>
+ <div class="grid2">
+  <label class="f"><span class="q">가르친 대상 (관계, 나이)</span><input type="text" data-k="s4_who" placeholder="예: 동생(중2), 어머니"></label>
+  <label class="f"><span class="q">날짜와 실제 걸린 시간</span><input type="text" data-k="s4_when" placeholder="예: 12월 20일, 13분"></label>
+ </div>
+ <p style="margin:0 0 8px;font-weight:700">들은 사람이 직접 체크해 주세요 <span style="font-weight:400;color:var(--mute);font-size:15px">(1 전혀 아니다 ~ 5 매우 그렇다)</span></p>
+ <div class="rate" id="rate"></div>
+ <label class="f"><span class="q">들은 사람의 한마디</span><small>들은 사람이 직접 말한 그대로 받아 적으세요.</small><textarea data-k="s4_say" rows="2"></textarea></label>
+ <label class="f"><span class="q">확인 질문 결과</span><small>3단계의 확인 질문을 맞혔나요? 틀렸다면 어디서 막혔나요?</small><textarea data-k="s4_res" rows="2"></textarea></label>
+ <label class="f"><span class="q">계획과 다르게 흘러간 순간</span><textarea data-k="s4_diff" rows="2"></textarea></label>
+ <h3 style="font-size:18px;margin:6px 0 12px">고친다면: 수정 전 → 수정 후</h3>
+ <div class="ba">
+  <label class="f"><span class="q">수정 전 ①</span><textarea data-k="s4_b1" rows="2"></textarea></label>
+  <label class="f"><span class="q">수정 후 ①</span><textarea data-k="s4_a1" rows="2"></textarea></label>
+ </div>
+ <div class="ba">
+  <label class="f"><span class="q">수정 전 ②</span><textarea data-k="s4_b2" rows="2"></textarea></label>
+  <label class="f"><span class="q">수정 후 ②</span><textarea data-k="s4_a2" rows="2"></textarea></label>
+ </div>
+</section>
+
+<!-- 5단계 -->
+<section class="step" id="s5" data-t="성찰">
+ <div class="hd"><div class="num">5</div><div><h2>성찰: 가르쳐 보니</h2><p>이번 과제가 나와 내 진로에 남긴 것을 정리합니다.</p></div></div>
+ <label class="f"><span class="q">가르치는 사람이 되어 보니 새로 알게 된 것</span><small>1단계에서 쓴 '좋은 가르침'과 비교해 보세요.</small><textarea data-k="s5_learn" rows="3"></textarea></label>
+ <label class="f edu"><span class="q">내가 되고 싶은 교사의 모습<span class="badge">사범대</span></span><small>이번 경험과 교육의 이해 시간에 배운 개념(학습이론, 교수법, 평가 등)을 한 가지 이상 넣어서 써 보세요.</small><textarea data-k="s5e_teacher" rows="4"></textarea></label>
+ <label class="f edu"><span class="q">교사가 되기 전까지 더 길러야 할 능력과 실천 계획<span class="badge">사범대</span></span><textarea data-k="s5e_plan" rows="3"></textarea></label>
+ <label class="f gen"><span class="q">내 직업에서 '가르치는 사람'으로서의 나<span class="badge">일반</span></span><small>이 직업을 갖게 되면 누구를, 어떻게 가르치고 싶은지 써 보세요.</small><textarea data-k="s5g_me" rows="4"></textarea></label>
+ <label class="f gen"><span class="q">이번 경험이 진로 준비에 주는 의미<span class="badge">일반</span></span><textarea data-k="s5g_mean" rows="3"></textarea></label>
+ <label class="f"><span class="q">(선택) 더 알아보고 싶은 교육 개념이나 읽고 싶은 책</span><textarea data-k="s5_more" rows="2"></textarea></label>
+</section>
+</main>
+
+<style>
+.dock{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);margin-top:30px}
+.dock .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.prog{flex:1 1 200px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.prog b{color:var(--ink);font-size:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--main);background:var(--bg);color:var(--main);font-weight:700;cursor:pointer}
+.btn.p{background:var(--main);color:#fff}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;max-width:min(92vw,520px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.on{opacity:1}
+.ptitle{display:none}
+@media print{
+ nav,.dock,.guide,.pick,details,.toast{display:none!important}
+ body:not([data-track]) .edu,body:not([data-track]) .gen{display:block!important}
+ body{font-size:11pt;background:#fff;color:#000}
+ header{background:#fff;color:#000;padding:0 0 8px;border-bottom:2px solid #000}
+ header p,.track label:not(:has(input:checked)){display:none}
+ .track label{background:#fff;border:1px solid #000;color:#000;padding:4px 10px}
+ .info input{border:1px solid #999}
+ textarea,input[type=text]{border:1px solid #999;background:#fff;color:#000}
+ .f,.box,.phase,.rr,.ba{break-inside:avoid}
+ .step{padding-top:18px}.num{background:#000;width:36px;height:36px;font-size:16px}
+ .chips label:not(:has(input:checked)){display:none}
+ .dots label:not(:has(input:checked)){opacity:.25}
+}
+</style>
+<div class="dock"><div class="wrap">
+ <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0%</b><span id="saved">자동 저장 대기</span></div>
+ <button class="btn" id="copy" type="button">전체 복사</button>
+ <button class="btn p" id="print" type="button">PDF로 저장</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const KEY='edu-teach-v1';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+const methods=['강의(설명)','시범 후 따라 하기','질문·문답','토의·토론','탐구·문제 해결','퀴즈·게임','역할극','시각 자료(그림·영상)'];
+$('#methods').innerHTML=methods.map((m,i)=>`<label><input type="checkbox" data-k="m${i}" value="${m}">${m}</label>`).join('');
+
+const phases=[['도입','관심 끌기, 목표 알리기, 아는 것 떠올리기',2],['전개','핵심 내용 가르치기, 직접 해 보기',6],['정리','확인 질문, 핵심 요약',2]];
+$('#phases').innerHTML=phases.map(([n,h,m],i)=>`<div class="phase"><div class="ph"><b>${n}</b><span style="font-size:14px;color:var(--mute)">${h}</span><label class="f" data-q="${n} 시간(분)" style="margin:0 0 0 auto"><span class="q" hidden>${n} 시간</span><input type="number" min="0" max="30" inputmode="numeric" data-k="p${i}_min" placeholder="${m}" aria-label="${n} 시간(분)">분</label></div><div class="in grid3">
+<label class="f" data-q="${n} · 가르치는 사람"><span class="q">가르치는 사람 활동</span><textarea data-k="p${i}_t" rows="3"></textarea></label>
+<label class="f" data-q="${n} · 배우는 사람"><span class="q">배우는 사람 활동</span><textarea data-k="p${i}_s" rows="3"></textarea></label>
+<label class="f" data-q="${n} · 준비물"><span class="q">자료·준비물</span><textarea data-k="p${i}_r" rows="3"></textarea></label></div></div>`).join('');
+
+const rates=['무엇을 배우는지 처음부터 알 수 있었다','설명이 이해하기 쉬웠다','내가 직접 말하거나 해 볼 기회가 있었다','마지막에 배운 것을 확인했다','시간과 속도가 적절했다'];
+$('#rate').innerHTML=rates.map((r,i)=>`<div class="rr f" data-q="[청강자] ${r}"><span class="q">${r}</span><div class="dots" role="radiogroup" aria-label="${r}">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="r${i}" value="${n}점">${n}</label>`).join('')}</div></div>`).join('');
+
+const steps=$$('.step');
+$('#nav').innerHTML=steps.map((s,i)=>`<a href="#${s.id}" data-s="${s.id}"><b>${i+1}</b>${s.dataset.t}</a>`).join('');
+
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){data={}}
+
+const fit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+3)+'px'};
+
+function load(){
+ $$('[data-k]').forEach(el=>{const v=data[el.dataset.k];if(v==null)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v});
+ $$('input[type=radio]').forEach(el=>{if(data['@'+el.name]===el.value)el.checked=true});
+ if(data['@track'])document.body.dataset.track=data['@track'];
+}
+let tm;
+function save(){
+ $$('[data-k]').forEach(el=>{data[el.dataset.k]=el.type==='checkbox'?el.checked:el.value});
+ $$('input[type=radio]:checked').forEach(el=>{data['@'+el.name]=el.value});
+ try{localStorage.setItem(KEY,JSON.stringify(data));$('#saved').textContent='저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#saved').textContent='이 브라우저는 자동 저장이 안 돼요'}
+}
+
+const shown=el=>el.offsetParent!==null||el.closest('.phase');
+function fieldVal(f){
+ const r=f.querySelector('input[type=radio]:checked');
+ if(f.querySelector('input[type=radio]'))return r?r.value:'';
+ const cb=[...f.querySelectorAll('input[type=checkbox]:checked')];
+ if(f.querySelector('input[type=checkbox]'))return cb.map(c=>c.value).join(', ');
+ return [...f.querySelectorAll('textarea,input')].map(x=>x.value.trim()).filter(Boolean).join(' / ');
+}
+const fields=()=>$$('main .f').filter(f=>f.offsetParent!==null);
+
+function progress(){
+ if(!document.body.dataset.track){$('#ptxt').textContent='0%';$('#pbar').style.width='0';return}
+ const fs=fields().filter(f=>!/\(선택\)/.test(f.textContent.slice(0,12)));
+ const done=fs.filter(f=>fieldVal(f));
+ const p=Math.round(done.length/fs.length*100);
+ $('#ptxt').textContent=p+'%';$('#pbar').style.width=p+'%';
+ steps.forEach(s=>{const sf=fs.filter(f=>s.contains(f));const a=$(`#nav a[data-s=${s.id}]`);a.classList.toggle('done',sf.length&&sf.every(f=>fieldVal(f)))});
+ let tot=0;for(let i=0;i<3;i++)tot+=+($(`[data-k=p${i}_min]`).value||0);
+ $('#totalTxt').textContent=tot+'분 / 10분';$('#total .bar i').style.width=Math.min(100,tot*10)+'%';$('#total').classList.toggle('over',tot>12);
+}
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3500)}
+
+load();
+$$('textarea').forEach(fit);
+progress();
+
+document.addEventListener('input',e=>{
+ if(e.target.name==='track'){document.body.dataset.track=e.target.value;requestAnimationFrame(()=>$$('textarea').forEach(fit))}
+ if(e.target.tagName==='TEXTAREA')fit(e.target);
+ clearTimeout(tm);tm=setTimeout(save,400);progress();
+});
+document.addEventListener('change',()=>{save();progress()});
+
+function buildText(){
+ const tr=document.body.dataset.track==='edu'?'사범대·교육계열':document.body.dataset.track==='gen'?'그 외 계열':'미선택';
+ let out=`[교육의 이해 과제] 내 분야에서 가르친다면\n학번: ${$('[data-k=sid]').value}  이름: ${$('[data-k=name]').value}\n희망 진로: ${$('[data-k=career]').value} (${tr})\n`;
+ steps.forEach((s,i)=>{
+  out+=`\n■ ${i+1}단계 ${s.querySelector('h2').textContent}\n`;
+  fields().filter(f=>s.contains(f)).forEach(f=>{
+   const q=(f.dataset.q||f.querySelector('.q').textContent).replace(/(사범대|일반)$/,'').trim();
+   out+=`- ${q}: ${fieldVal(f)||'(미작성)'}\n`;
+  });
+ });
+ return out;
+}
+$('#copy').addEventListener('click',async()=>{
+ if(!document.body.dataset.track){toast('먼저 계열을 선택해 주세요.');return}
+ try{await navigator.clipboard.writeText(buildText());toast('전체 내용을 복사했어요. 제출할 곳에 붙여넣기 하세요.')}
+ catch(e){toast('복사가 막혀 있어요. PDF로 저장을 이용해 주세요.')}
+});
+$('#print').addEventListener('click',()=>{
+ save();
+ let framed=false;try{void window.top.location.href}catch(e){framed=true}
+ if(framed)toast('미리보기 화면에서는 인쇄가 막혀 있어요. 선생님이 안내한 주소로 열면 PDF로 저장할 수 있어요.');
+ try{window.print()}catch(e){}
+});
+window.addEventListener('beforeprint',()=>$$('textarea').forEach(fit));
+}
+</script>
+</body>
+</html>
